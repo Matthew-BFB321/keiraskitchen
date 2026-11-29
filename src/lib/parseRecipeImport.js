@@ -1,5 +1,5 @@
 import { newId } from './uuid.js'
-import { findTag, MAX_TAGS } from '../config/tags.js'
+import { TAGS, findTag, MAX_TAGS } from '../config/tags.js'
 
 /*
  * Parses pasted text in the recipe import format (docs/recipe-format.md)
@@ -248,7 +248,9 @@ function readTags(value, fixes) {
       continue
     }
     const clean = tag.trim()
-    const known = findTag(clean.toLowerCase())
+    const lower = clean.toLowerCase()
+    // The id ("rice-bowls") or, just as clearly, the label ("Rice bowls")
+    const known = findTag(lower) ?? TAGS.find((t) => t.label.toLowerCase() === lower)
     if (!known) {
       fixes.push(`Removed tag "${clean}" (not in the tag list).`)
       continue

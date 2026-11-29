@@ -146,20 +146,27 @@ describe('parseRecipeImport', () => {
   })
 
   it('removes tags that are not on the tag list and lists each one', () => {
-    const result = parse({ ...shakshuka(), tags: ['dinner', 'quick', 'vegetarian'] })
+    const result = parse({ ...shakshuka(), tags: ['dinner', 'quick', 'breakfast'] })
     expect(result.ok).toBe(true)
     expect(result.recipe.tags).toEqual(['quick'])
     expect(result.fixes).toEqual([
       'Removed tag "dinner" (not in the tag list).',
-      'Removed tag "vegetarian" (not in the tag list).',
+      'Removed tag "breakfast" (not in the tag list).',
     ])
   })
 
-  it('keeps at most 3 tags', () => {
-    const result = parse({ ...shakshuka(), tags: ['pasta', 'quick', 'creamy', 'protein'] })
+  it('accepts a tag written as its label, e.g. "Rice bowls" or "Soups"', () => {
+    const result = parse({ ...shakshuka(), tags: ['Rice bowls', 'soups', 'rice-bowls', 'Seafood'] })
     expect(result.ok).toBe(true)
-    expect(result.recipe.tags).toEqual(['pasta', 'quick', 'creamy'])
-    expect(result.fixes).toEqual(['Only 3 tags are allowed; kept the first 3 and dropped "protein".'])
+    expect(result.recipe.tags).toEqual(['rice-bowls', 'soup', 'seafood'])
+    expect(result.fixes).toEqual([])
+  })
+
+  it('keeps at most 5 tags', () => {
+    const result = parse({ ...shakshuka(), tags: ['pasta', 'quick', 'creamy', 'spicy', 'beef', 'protein'] })
+    expect(result.ok).toBe(true)
+    expect(result.recipe.tags).toEqual(['pasta', 'quick', 'creamy', 'spicy', 'beef'])
+    expect(result.fixes).toEqual(['Only 5 tags are allowed; kept the first 5 and dropped "protein".'])
   })
 
   it('accepts an empty or missing tag list', () => {

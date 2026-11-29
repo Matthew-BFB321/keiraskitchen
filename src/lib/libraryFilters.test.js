@@ -41,9 +41,9 @@ describe('filterRecipes', () => {
 describe('usedTags and sortByTitle', () => {
   it('lists only tags in use, once each, in tag-list order with labels', () => {
     expect(usedTags(recipes)).toEqual([
+      { id: 'quick', label: 'Quick' },
       { id: 'protein', label: 'Protein' },
       { id: 'baking', label: 'Baking' },
-      { id: 'quick', label: 'Quick' },
     ])
   })
 

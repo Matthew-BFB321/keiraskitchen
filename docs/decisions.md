@@ -139,3 +139,16 @@ Home Screen", runs full-screen, works offline, and updates by simply deploying.
   the database change is confirmed. If an upload succeeds but saving the
   recipe then fails, the file is left until the next photo for that recipe
   replaces it (private and harmless).
+
+## 2026-11-29: Tag list v2 (17 tags, up to 5 per recipe)
+
+- The fixed list in `src/config/tags.js` grows to 17 tags, in this order:
+  Quick, Spicy, Creamy, Protein, Asian, Pasta, Noodles, Rice bowls, Chicken,
+  Beef, Seafood, Soups, Salads, Burgers, Snacks, Baking, Vegetarian.
+- Up to **5** tags per recipe (was 3), in the importer and the builder.
+- Definitions, so ChatGPT tags consistently: **quick** = 25 minutes or less in
+  total; **protein** = designed as high-protein.
+- Some labels differ from their ids ("Soups" / `soup`, "Rice bowls" /
+  `rice-bowls`), so the importer accepts either the id or the label.
+- Unused tags stay hidden in the Library chips, so the row only grows as her
+  recipes use more tags. Recipe format rules bumped to v1.4.

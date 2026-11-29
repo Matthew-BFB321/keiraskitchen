@@ -1,4 +1,4 @@
-# Keira's Kitchen recipe format (v1.3 rules, format version 1)
+# Keira's Kitchen recipe format (v1.4 rules, format version 1)
 
 Every recipe entering the app (ChatGPT import, bulk import, backup
 restore) uses this JSON. The app validates it, shows a preview, then
@@ -14,9 +14,14 @@ Fields:
 - servings: whole number, required (base for the servings scaler)
 - prepMin, cookMin: whole minutes, or null. prepMin includes rising,
   marinating and resting time
-- tags: 0-3 tags, only from this list: pasta, asian, protein, baking,
-  quick, burgers, creamy (use [] if none fit). These are the tag ids in
-  src/config/tags.js; unknown tags are dropped on import
+- tags: 0-5 tags, only from this list: quick, spicy, creamy, protein,
+  asian, pasta, noodles, rice-bowls, chicken, beef, seafood, soup, salad,
+  burgers, snacks, baking, vegetarian (use [] if none fit).
+  - quick: 25 minutes or less in total (prep + cook)
+  - protein: designed as a high-protein recipe
+  These are the tag ids in src/config/tags.js. A tag written as its label
+  (e.g. "Rice bowls", "Soups") is also accepted; unknown tags are dropped
+  on import
 - ingredients: list, each with:
   - group: section name like "Sauce", or null
   - quantity: number (decimals, never fractions or ranges), or null

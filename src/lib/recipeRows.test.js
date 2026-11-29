@@ -20,7 +20,7 @@ describe('toRow / fromRow', () => {
 })
 
 describe('sample recipes (test data)', () => {
-  it('only use tags from the tag list, at most 3 each', () => {
+  it('only use tags from the tag list, at most MAX_TAGS each', () => {
     for (const r of samples.recipes) {
       expect(r.tags.length).toBeLessThanOrEqual(MAX_TAGS)
       for (const tag of r.tags) expect(findTag(tag), `${r.title}: ${tag}`).not.toBeNull()

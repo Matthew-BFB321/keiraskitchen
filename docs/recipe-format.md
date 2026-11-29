@@ -1,4 +1,4 @@
-# Keira's Kitchen recipe format (v1.2 rules, format version 1)
+# Keira's Kitchen recipe format (v1.3 rules, format version 1)
 
 Every recipe entering the app (ChatGPT import, bulk import, backup
 restore) uses this JSON. The app validates it, shows a preview, then
@@ -8,7 +8,8 @@ saves it, assigning its own UUIDs, positions and timerSeconds
 Fields:
 - format: always "keiras-kitchen-recipe" (reject otherwise)
 - version: always 1 (reject otherwise)
-- title: text, required
+- title: text, required. Short and specific, naming what makes this
+  version different (e.g. "Spicy jalapeño mac and cheese")
 - description: one sentence, or null
 - servings: whole number, required (base for the servings scaler)
 - prepMin, cookMin: whole minutes, or null. prepMin includes rising,
@@ -30,7 +31,8 @@ Fields:
   - timerMin: number for any step with a set time of 2 minutes or
     more, else null
 - notes: text or null
-- source: where the recipe came from, text or null
+- source: the original video or web link (https://…) when there is one,
+  otherwise "ChatGPT". A link shows a "Watch the video" button in the app
 
 Units: metric, oven in °C, 1 cup = 250 ml.
 

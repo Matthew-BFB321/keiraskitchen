@@ -7,6 +7,7 @@ import { RecipeIntro, RecipeContent } from '../components/RecipeView.jsx'
 import PhotoControls from '../components/PhotoControls.jsx'
 import Dialog from '../components/Dialog.jsx'
 import { savePhoto, removePhoto } from '../lib/photos.js'
+import { videoLink } from '../lib/sourceLink.js'
 import './Recipe.css'
 
 export default function Recipe() {
@@ -33,6 +34,9 @@ function RecipeScreen({ id }) {
       </main>
     )
   }
+
+  // Only a real http(s) link from the source gets a button; the URL itself is never shown.
+  const videoUrl = videoLink(recipe.source)
 
   async function handlePick(file) {
     setUploading(true)
@@ -77,6 +81,15 @@ function RecipeScreen({ id }) {
           />
         }
       />
+
+      {videoUrl && (
+        <a className="recipe__video" href={videoUrl} target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+            <path d="M8 5.5v13l10.5-6.5z" fill="currentColor" />
+          </svg>
+          Watch the video
+        </a>
+      )}
 
       <div className="recipe__servings-block">
         <section className="recipe__servings">

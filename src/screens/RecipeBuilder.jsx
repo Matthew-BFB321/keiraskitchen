@@ -355,7 +355,8 @@ function Builder({ id }) {
             className="builder__input"
             value={form.source}
             onChange={(e) => set('source', e.target.value)}
-            placeholder="Instagram @handle"
+            inputMode="url"
+            placeholder="Video or web link (https://…)"
           />
         </Field>
 

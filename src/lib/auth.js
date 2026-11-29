@@ -1,6 +1,7 @@
 import { useSyncExternalStore } from 'react'
 import { supabase } from './supabase.js'
 import { readCache, clearRecipes } from './recipeStore.js'
+import { clearPhotoUrls } from './photoStorage.js'
 
 /*
  * Login state for the whole app:
@@ -119,5 +120,6 @@ export async function signOut() {
     // still log out locally below
   }
   clearRecipes()
+  clearPhotoUrls()
   set({ status: 'out', user: null })
 }

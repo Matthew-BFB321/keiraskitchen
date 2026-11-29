@@ -352,3 +352,11 @@
   transform: scale(var(--press-scale));
   background: var(--color-surface-pressed);
 }
+
+/* Photo preview (grey placeholder until a photo loads) */
+.builder__photo {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius-md);
+  background: var(--color-photo-placeholder);
+}

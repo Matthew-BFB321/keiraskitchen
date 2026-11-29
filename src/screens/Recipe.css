@@ -97,6 +97,11 @@
   background: var(--color-primary-pressed);
 }
 
+/* Photo plus its Add/Change/Remove controls laid over it */
+.recipe__photo-area {
+  position: relative;
+}
+
 .recipe__photo {
   width: 100%;
   aspect-ratio: 16 / 9;

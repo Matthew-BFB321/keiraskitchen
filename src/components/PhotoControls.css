@@ -1,0 +1,47 @@
+.photo-controls {
+  display: flex;
+  gap: var(--space-2);
+}
+
+/* On the Recipe screen photo: bottom-right corner, or centred when empty */
+.photo-controls--overlay {
+  position: absolute;
+  right: var(--space-2);
+  bottom: var(--space-2);
+}
+
+.photo-controls--overlay.photo-controls--empty {
+  inset: 0;
+  align-items: center;
+  justify-content: center;
+}
+
+.photo-controls__button,
+.photo-controls__status {
+  display: flex;
+  align-items: center;
+  min-height: var(--tap-min);
+  padding: 0 var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-bold);
+}
+
+.photo-controls__button {
+  cursor: pointer;
+  transition: transform var(--press-duration) ease-out,
+    background-color var(--press-duration) ease-out;
+}
+
+.photo-controls__button:active {
+  transform: scale(var(--press-scale));
+  background: var(--color-surface-pressed);
+}
+
+.photo-controls__status {
+  color: var(--color-text-muted);
+}

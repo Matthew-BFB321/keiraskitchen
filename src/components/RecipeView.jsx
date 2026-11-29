@@ -1,6 +1,7 @@
 import { formatTotalTime } from '../lib/libraryFilters.js'
 import { formatAmount, groupIngredients, scaleQuantity } from '../lib/quantities.js'
 import { findTag } from '../config/tags.js'
+import RecipePhoto from './RecipePhoto.jsx'
 import '../screens/Recipe.css'
 
 /*
@@ -9,8 +10,8 @@ import '../screens/Recipe.css'
  * screen's flex column (.recipe) with its spacing.
  */
 
-// Photo, title, description, times and tags.
-export function RecipeIntro({ recipe }) {
+// Photo, title, description, times and tags. photoControls (optional) sits on the photo.
+export function RecipeIntro({ recipe, photoControls = null }) {
   const times = [
     recipe.prepMin != null && `Prep ${formatTotalTime(recipe.prepMin, null)}`,
     recipe.cookMin != null && `Cook ${formatTotalTime(null, recipe.cookMin)}`,
@@ -20,11 +21,10 @@ export function RecipeIntro({ recipe }) {
 
   return (
     <>
-      {recipe.photoUrl ? (
-        <img className="recipe__photo" src={recipe.photoUrl} alt="" />
-      ) : (
-        <div className="recipe__photo recipe__photo--empty" aria-hidden="true" />
-      )}
+      <div className="recipe__photo-area">
+        <RecipePhoto className="recipe__photo recipe__photo--empty" photoUrl={recipe.photoUrl} />
+        {photoControls}
+      </div>
 
       <header className="recipe__intro">
         <h1 className="recipe__title">{recipe.title}</h1>

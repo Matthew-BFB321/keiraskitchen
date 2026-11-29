@@ -4,6 +4,9 @@ import { useRecipe } from '../lib/recipeStore.js'
 import { useCookProgress } from '../lib/cookProgress.js'
 import HeartButton from '../components/HeartButton.jsx'
 import { RecipeIntro, RecipeContent } from '../components/RecipeView.jsx'
+import PhotoControls from '../components/PhotoControls.jsx'
+import Dialog from '../components/Dialog.jsx'
+import { savePhoto, removePhoto } from '../lib/photos.js'
 import './Recipe.css'
 
 export default function Recipe() {
@@ -16,6 +19,8 @@ function RecipeScreen({ id }) {
   const recipe = useRecipe(id)
   const [servings, setServings] = useState(recipe?.servings ?? 1)
   const cooking = useCookProgress(id)
+  const [uploading, setUploading] = useState(false)
+  const [confirmRemove, setConfirmRemove] = useState(false)
 
   if (!recipe) {
     return (
@@ -27,6 +32,17 @@ function RecipeScreen({ id }) {
         </Link>
       </main>
     )
+  }
+
+  async function handlePick(file) {
+    setUploading(true)
+    await savePhoto(recipe.id, file)
+    setUploading(false)
+  }
+
+  function handleRemove() {
+    setConfirmRemove(false)
+    removePhoto(recipe.id)
   }
 
   return (
@@ -50,7 +66,17 @@ function RecipeScreen({ id }) {
         </Link>
       )}
 
-      <RecipeIntro recipe={recipe} />
+      <RecipeIntro
+        recipe={recipe}
+        photoControls={
+          <PhotoControls
+            hasPhoto={Boolean(recipe.photoUrl)}
+            busy={uploading}
+            onPick={handlePick}
+            onRemove={() => setConfirmRemove(true)}
+          />
+        }
+      />
 
       <div className="recipe__servings-block">
         <section className="recipe__servings">
@@ -87,6 +113,17 @@ function RecipeScreen({ id }) {
       </div>
 
       <RecipeContent recipe={recipe} servings={servings} />
+
+      <Dialog
+        open={confirmRemove}
+        title="Remove photo?"
+        message={`The photo of ${recipe.title} will be deleted. This can't be undone.`}
+        cancelLabel="Cancel"
+        confirmLabel="Remove photo"
+        destructive
+        onCancel={() => setConfirmRemove(false)}
+        onConfirm={handleRemove}
+      />
 
       <div className="recipe__cook-bar">
         <Link to={`/recipe/${recipe.id}/cook?servings=${servings}`} className="recipe__button recipe__button--primary">

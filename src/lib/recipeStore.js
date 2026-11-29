@@ -2,6 +2,8 @@ import { useSyncExternalStore } from 'react'
 import { supabase } from './supabase.js'
 import { toRow, fromRow } from './recipeRows.js'
 import { showToast } from './toast.js'
+import { parsePhotoRef } from './photoPaths.js'
+import { removePhotoFile } from './photoStorage.js'
 
 /*
  * The ONLY place screens get recipe data from. Backed by Supabase (one row
@@ -129,12 +131,15 @@ export function canWrite() {
 
 // --- Writing --------------------------------------------------------------
 
+const pendingWrites = new Map() // recipe id → promise of its latest write (true if saved)
+
 /*
  * apply: change the in-memory list now. undo: put that one recipe back.
  * request: the Supabase call; it must return at least one row, so a write
  * that matched nothing (e.g. blocked by RLS) also counts as a failure.
+ * afterSave: runs only once Supabase has confirmed the write.
  */
-function write(apply, undo, request) {
+function write(id, apply, undo, request, afterSave) {
   if (!canWrite()) {
     showToast(OFFLINE)
     return false
@@ -142,19 +147,36 @@ function write(apply, undo, request) {
   apply()
   writeCache()
   notify()
-  Promise.resolve()
+  const saved = (pendingWrites.get(id) ?? Promise.resolve())
+    .catch(() => {})
     .then(request)
     .then(({ data, error }) => {
       if (error) throw error
       if (!data || data.length === 0) throw new Error('Nothing was saved')
+      afterSave?.()
+      return true
     })
     .catch(() => {
       undo()
       writeCache()
       notify()
       showToast(SAVE_FAILED)
+      return false
     })
+  pendingWrites.set(id, saved)
+  saved.then(() => {
+    if (pendingWrites.get(id) === saved) pendingWrites.delete(id)
+  })
   return true
+}
+
+// Resolves once this recipe's latest write has finished: true if it saved.
+export function settled(id) {
+  return pendingWrites.get(id) ?? Promise.resolve(true)
+}
+
+export function getCurrentUserId() {
+  return userId
 }
 
 const replaceById = (id, recipe) => {
@@ -163,20 +185,23 @@ const replaceById = (id, recipe) => {
 
 export function addRecipe(recipe) {
   return write(
+    recipe.id,
     () => (recipes = [...recipes, recipe]),
     () => (recipes = recipes.filter((r) => r.id !== recipe.id)),
     () => supabase.from('recipes').insert(toRow(recipe)).select('id'),
   )
 }
 
-// Replaces the recipe with the same id.
-export function updateRecipe(recipe) {
+// Replaces the recipe with the same id. afterSave runs once Supabase confirms.
+export function updateRecipe(recipe, { afterSave } = {}) {
   const previous = getRecipe(recipe.id)
   if (!previous) return false
   return write(
+    recipe.id,
     () => replaceById(recipe.id, recipe),
     () => replaceById(recipe.id, previous),
     () => supabase.from('recipes').update(toRow(recipe)).eq('id', recipe.id).select('id'),
+    afterSave,
   )
 }
 
@@ -184,10 +209,14 @@ export function deleteRecipe(id) {
   const index = recipes.findIndex((r) => r.id === id)
   if (index === -1) return false
   const previous = recipes[index]
+  const photo = parsePhotoRef(previous.photoUrl)
   return write(
+    id,
     () => (recipes = recipes.filter((r) => r.id !== id)),
     () => (recipes = [...recipes.slice(0, index), previous, ...recipes.slice(index)]),
     () => supabase.from('recipes').delete().eq('id', id).select('id'),
+    // The photo file goes too, but only once the recipe is really deleted
+    () => photo && removePhotoFile(photo.path),
   )
 }
 
@@ -196,6 +225,7 @@ export function toggleFavourite(id) {
   if (!previous) return false
   const isFavourite = !previous.isFavourite
   return write(
+    id,
     () => replaceById(id, { ...previous, isFavourite }),
     () => (recipes = recipes.map((r) => (r.id === id ? { ...r, isFavourite: previous.isFavourite } : r))),
     () => supabase.from('recipes').update({ is_favourite: isFavourite }).eq('id', id).select('id'),

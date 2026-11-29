@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
 import { useRecipe, getAllRecipes, addRecipe, updateRecipe, deleteRecipe } from '../lib/recipeStore.js'
 import { findByTitle } from '../lib/duplicates.js'
@@ -8,6 +8,9 @@ import { formatTotalTime } from '../lib/libraryFilters.js'
 import { TAGS, MAX_TAGS } from '../config/tags.js'
 import Dialog from '../components/Dialog.jsx'
 import DuplicateDialog from '../components/DuplicateDialog.jsx'
+import RecipePhoto from '../components/RecipePhoto.jsx'
+import PhotoControls from '../components/PhotoControls.jsx'
+import { savePhoto, removePhoto } from '../lib/photos.js'
 import './RecipeBuilder.css'
 
 /*
@@ -38,8 +41,13 @@ function Builder({ id }) {
   })
   const [form, setForm] = useState(initial)
   const [submitted, setSubmitted] = useState(false)
-  const [confirm, setConfirm] = useState(null) // 'discard' | 'delete' | null
+  const [confirm, setConfirm] = useState(null) // 'discard' | 'delete' | 'photo' | null
   const [duplicate, setDuplicate] = useState(null) // { existing, recipe } when a new recipe's title is taken
+  // Photo changes wait for Save like the rest of the form:
+  // { kind: 'keep' } | { kind: 'new', file, previewUrl } | { kind: 'remove' }
+  const [photo, setPhoto] = useState({ kind: 'keep' })
+  const previewUrl = photo.kind === 'new' ? photo.previewUrl : null
+  useEffect(() => () => previewUrl && URL.revokeObjectURL(previewUrl), [previewUrl])
 
   if (!form) {
     return (
@@ -58,7 +66,9 @@ function Builder({ id }) {
   // Whole-box and top-level problems; problems on a line show in the preview.
   const errorFor = (field) => errors.filter((e) => e.field === field && e.line === null).map((e) => e.message)
   const preview = previewForm(form)
-  const dirty = JSON.stringify(form) !== JSON.stringify(initial)
+  const dirty = JSON.stringify(form) !== JSON.stringify(initial) || photo.kind !== 'keep'
+  const savedPhotoUrl = isEdit ? existing?.photoUrl : null
+  const hasPhoto = photo.kind === 'new' || (photo.kind === 'keep' && Boolean(savedPhotoUrl))
   const exitTo = isEdit ? `/recipe/${id}` : '/'
 
   const set = (field, value) => setForm((f) => ({ ...f, [field]: value }))
@@ -93,8 +103,21 @@ function Builder({ id }) {
     goToRecipe(result.recipe.id)
   }
 
+  // After any save (new, edit, copy or replace): upload or remove the photo
+  // under the recipe's final id, in the background (a toast explains failures).
   function goToRecipe(recipeId) {
+    if (photo.kind === 'new') savePhoto(recipeId, photo.file)
+    if (photo.kind === 'remove') removePhoto(recipeId)
     navigate(`/recipe/${recipeId}`, { replace: true })
+  }
+
+  function pickPhoto(file) {
+    setPhoto({ kind: 'new', file, previewUrl: URL.createObjectURL(file) })
+  }
+
+  function confirmRemovePhoto() {
+    setConfirm(null)
+    setPhoto(savedPhotoUrl ? { kind: 'remove' } : { kind: 'keep' })
   }
 
   function handleCancel() {
@@ -145,6 +168,21 @@ function Builder({ id }) {
             placeholder="e.g. Bobotie"
           />
         </Field>
+
+        <section className="builder__field">
+          <span className="builder__label">Photo</span>
+          <RecipePhoto
+            className="builder__photo"
+            photoUrl={photo.kind === 'keep' ? savedPhotoUrl : null}
+            previewUrl={previewUrl}
+          />
+          <PhotoControls
+            layout="inline"
+            hasPhoto={hasPhoto}
+            onPick={pickPhoto}
+            onRemove={() => setConfirm('photo')}
+          />
+        </section>
 
         <Field label="Description" errors={errorFor('description')}>
           <textarea
@@ -347,6 +385,20 @@ function Builder({ id }) {
         destructive
         onCancel={() => setConfirm(null)}
         onConfirm={handleDelete}
+      />
+      <Dialog
+        open={confirm === 'photo'}
+        title="Remove photo?"
+        message={
+          savedPhotoUrl
+            ? `The photo of ${form.title.trim() || 'this recipe'} will be deleted when you save.`
+            : "The photo you picked won't be added."
+        }
+        cancelLabel="Cancel"
+        confirmLabel="Remove photo"
+        destructive
+        onCancel={() => setConfirm(null)}
+        onConfirm={confirmRemovePhoto}
       />
       <DuplicateDialog
         existing={duplicate?.existing ?? null}

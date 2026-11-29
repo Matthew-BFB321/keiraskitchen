@@ -192,6 +192,56 @@ describe('writing', () => {
     expect(showToast).toHaveBeenCalledWith("You're offline, changes can't be saved right now.")
   })
 
+  it('deleting a recipe also deletes its photo file, once the delete is saved', async () => {
+    const withPhoto = { ...malva, photoUrl: 'user-1/malva.webp?v=5' }
+    await loadWith([bobotie, withPhoto])
+    store.deleteRecipe(malva.id)
+    expect(db.storageCalls).toEqual([]) // not before Supabase confirms
+    await flush()
+    expect(db.storageCalls).toEqual([{ bucket: 'recipe-photos', op: 'remove', args: [['user-1/malva.webp']] }])
+  })
+
+  it('keeps the photo file when the delete fails', async () => {
+    await loadWith([{ ...malva, photoUrl: 'user-1/malva.webp?v=5' }])
+    db.respondWith({ data: null, error: new Error('Failed to fetch') })
+    store.deleteRecipe(malva.id)
+    await flush()
+    expect(store.getRecipe(malva.id)).not.toBeNull()
+    expect(db.storageCalls).toEqual([])
+  })
+
+  it('runs afterSave only once an update is confirmed', async () => {
+    await loadWith([bobotie])
+    const afterSave = vi.fn()
+    db.respondWith({ data: null, error: new Error('Failed to fetch') })
+    store.updateRecipe({ ...bobotie, title: 'A' }, { afterSave })
+    await flush()
+    expect(afterSave).not.toHaveBeenCalled()
+
+    store.updateRecipe({ ...bobotie, title: 'B' }, { afterSave })
+    await flush()
+    expect(afterSave).toHaveBeenCalledTimes(1)
+  })
+
+  it('settled() waits for a recipe\'s writes and says whether they saved', async () => {
+    await loadWith([])
+    expect(await store.settled('nothing-pending')).toBe(true)
+    store.addRecipe(malva)
+    expect(await store.settled(malva.id)).toBe(true)
+
+    db.respondWith({ data: null, error: new Error('Failed to fetch') })
+    store.addRecipe(bobotie)
+    expect(await store.settled(bobotie.id)).toBe(false)
+  })
+
+  it('writes to the same recipe go to Supabase in order', async () => {
+    await loadWith([])
+    store.addRecipe(malva)
+    store.updateRecipe({ ...malva, title: 'Malva 2' })
+    await flush()
+    expect(db.calls.map((c) => c.ops[0][0])).toEqual(['insert', 'update'])
+  })
+
   it('refuses to update or delete a recipe it doesn\'t have', async () => {
     await loadWith([bobotie])
     expect(store.updateRecipe({ ...malva })).toBe(false)

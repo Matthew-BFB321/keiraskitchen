@@ -112,3 +112,30 @@ Home Screen", runs full-screen, works offline, and updates by simply deploying.
   refused with a message). Logging out removes that copy from the phone.
 - **Sample recipes** (`src/data/recipes.json`) are test data only and are not
   put into Supabase.
+
+## 2026-11-29: Recipe photos in Supabase Storage
+
+- **Where:** a private bucket, `recipe-photos` (SQL:
+  `supabase/migrations/002_photos.sql`). Files are named
+  `{user_id}/{recipe_id}.webp` (or `.jpg`); storage rules let each user read
+  and write only inside the folder named with their own user id.
+- **How a recipe points at its photo:** `photoUrl` holds a reference
+  `"{path}?v={timestamp}"`, not a web link. The version changes on every new
+  photo, so no phone keeps showing an old cached picture. A full `https://`
+  link is still allowed and shown as it is (external photos).
+- **Showing photos:** the bucket is private, so photos are shown through
+  signed links valid for 7 days, requested in batches and renewed when less
+  than a day is left. Links are kept on the phone (localStorage) so reopening
+  the app reuses them and the browser's cached copy, which also lets
+  already-seen photos show offline. The grey placeholder shows while loading,
+  with no photo, offline, or if loading fails (never a broken-image icon).
+- **Size:** photos are resized on the phone before upload: longest side
+  1200 px, WebP where the browser can make it, otherwise JPEG (iPhone Safari),
+  aiming for about 150 KB. The bucket refuses files over 2 MB.
+- **Builder:** photo changes wait for Save, like the rest of the form, and
+  are uploaded under the recipe's final id afterwards. On the Recipe screen,
+  Add/Change/Remove apply straight away.
+- **Clean-up:** removing a photo or deleting a recipe deletes the file once
+  the database change is confirmed. If an upload succeeds but saving the
+  recipe then fails, the file is left until the next photo for that recipe
+  replaces it (private and harmless).

@@ -59,6 +59,9 @@
   /* Press feedback */
   --press-scale: 0.97;
   --press-duration: 80ms;
+
+  /* Photos fade in once loaded */
+  --photo-fade-duration: 200ms;
 }
 
 html,

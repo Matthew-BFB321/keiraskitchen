@@ -1,0 +1,19 @@
+/* Size and placeholder colour come from the className passed in */
+.recipe-photo {
+  position: relative;
+  overflow: hidden;
+}
+
+.recipe-photo__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0; /* hidden until loaded: no half-drawn or broken images */
+  transition: opacity var(--photo-fade-duration) ease-out;
+}
+
+.recipe-photo__img--loaded {
+  opacity: 1;
+}

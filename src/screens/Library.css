@@ -92,6 +92,13 @@
   color: var(--color-on-chip-selected);
 }
 
+/* "15 recipes" / "4 of 15 recipes" under the search and chips */
+.library__count {
+  margin: 0;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}
+
 .library__section-title {
   margin: var(--space-2) 0;
   font-size: var(--font-size-md);

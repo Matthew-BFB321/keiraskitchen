@@ -18,6 +18,12 @@ export function usedTags(recipes) {
   return TAGS.filter((t) => used.has(t.id))
 }
 
+// "15 recipes" / "1 recipe", or "4 of 15 recipes" while a search or tag is active.
+export function recipeCountText(total, shown, filtering) {
+  const noun = total === 1 ? 'recipe' : 'recipes'
+  return filtering ? `${shown} of ${total} ${noun}` : `${total} ${noun}`
+}
+
 export function sortByTitle(recipes) {
   return [...recipes].sort((a, b) => a.title.localeCompare(b.title))
 }

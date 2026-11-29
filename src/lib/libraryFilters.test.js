@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { filterRecipes, usedTags, sortByTitle, formatTotalTime } from './libraryFilters.js'
+import { filterRecipes, usedTags, sortByTitle, formatTotalTime, recipeCountText } from './libraryFilters.js'
 
 const recipe = (title, tags, items) => ({
   id: title,
@@ -50,6 +50,19 @@ describe('usedTags and sortByTitle', () => {
   it('sorts by title without changing the original', () => {
     expect(titles(sortByTitle(recipes))).toEqual(['Banana Bread', 'Bobotie', 'Malva Pudding'])
     expect(recipes[0].title).toBe('Bobotie')
+  })
+})
+
+describe('recipeCountText', () => {
+  it('counts all recipes when nothing is filtered', () => {
+    expect(recipeCountText(15, 15, false)).toBe('15 recipes')
+    expect(recipeCountText(1, 1, false)).toBe('1 recipe')
+  })
+
+  it('shows "x of y" while a search or tag is active', () => {
+    expect(recipeCountText(15, 4, true)).toBe('4 of 15 recipes')
+    expect(recipeCountText(15, 0, true)).toBe('0 of 15 recipes')
+    expect(recipeCountText(1, 1, true)).toBe('1 of 1 recipe')
   })
 })
 

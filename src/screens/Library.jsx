@@ -4,7 +4,7 @@ import { useRecipes } from '../lib/recipeStore.js'
 import { signOut } from '../lib/auth.js'
 import Dialog from '../components/Dialog.jsx'
 import { findTag } from '../config/tags.js'
-import { filterRecipes, sortByTitle, usedTags } from '../lib/libraryFilters.js'
+import { filterRecipes, recipeCountText, sortByTitle, usedTags } from '../lib/libraryFilters.js'
 import RecipeCard from '../components/RecipeCard.jsx'
 import Sheet from '../components/Sheet.jsx'
 import AddRecipeOptions from '../components/AddRecipeOptions.jsx'
@@ -22,6 +22,7 @@ export default function Library() {
   const results = useMemo(() => sortByTitle(filterRecipes(recipes, { query, tag })), [recipes, query, tag])
   const favourites = results.filter((r) => r.isFavourite)
   const others = results.filter((r) => !r.isFavourite)
+  const filtering = query.trim() !== '' || tag !== null
 
   function clearSearch() {
     setQuery('')
@@ -82,6 +83,10 @@ export default function Library() {
               </button>
             ))}
           </div>
+
+          <p className="library__count" aria-live="polite">
+            {recipeCountText(recipes.length, results.length, filtering)}
+          </p>
 
           {results.length === 0 ? (
             <section className="library__empty">

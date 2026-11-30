@@ -11,6 +11,7 @@ import DuplicateDialog from '../components/DuplicateDialog.jsx'
 import RecipePhoto from '../components/RecipePhoto.jsx'
 import PhotoControls from '../components/PhotoControls.jsx'
 import { savePhoto, removePhoto } from '../lib/photos.js'
+import { getLastTab } from '../lib/lastTab.js'
 import './RecipeBuilder.css'
 
 /*
@@ -54,7 +55,7 @@ function Builder({ id }) {
       <main className="builder builder--missing">
         <h1 className="builder__missing-title">Recipe not found</h1>
         <p className="builder__muted">It may have been deleted, or the link is wrong.</p>
-        <Link to="/" className="builder__button">
+        <Link to={getLastTab()} className="builder__button">
           Back to recipes
         </Link>
       </main>
@@ -69,7 +70,7 @@ function Builder({ id }) {
   const dirty = JSON.stringify(form) !== JSON.stringify(initial) || photo.kind !== 'keep'
   const savedPhotoUrl = isEdit ? existing?.photoUrl : null
   const hasPhoto = photo.kind === 'new' || (photo.kind === 'keep' && Boolean(savedPhotoUrl))
-  const exitTo = isEdit ? `/recipe/${id}` : '/'
+  const exitTo = isEdit ? `/recipe/${id}` : getLastTab()
 
   const set = (field, value) => setForm((f) => ({ ...f, [field]: value }))
 
@@ -126,7 +127,7 @@ function Builder({ id }) {
   }
 
   function handleDelete() {
-    if (deleteRecipe(id)) navigate('/', { replace: true })
+    if (deleteRecipe(id)) navigate(getLastTab(), { replace: true })
     else setConfirm(null)
   }
 

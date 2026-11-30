@@ -1,0 +1,5 @@
+/* Room at the bottom so the last content can scroll clear of the tab bar
+   (body already adds the safe-area inset) */
+.tab-layout {
+  padding-bottom: var(--tab-bar-height);
+}

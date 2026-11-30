@@ -2,6 +2,7 @@ import { useSyncExternalStore } from 'react'
 import { supabase } from './supabase.js'
 import { readCache, clearRecipes } from './recipeStore.js'
 import { clearPhotoUrls } from './photoStorage.js'
+import { resetTabSessions } from './tabSessions.js'
 
 /*
  * Login state for the whole app:
@@ -121,5 +122,6 @@ export async function signOut() {
   }
   clearRecipes()
   clearPhotoUrls()
+  resetTabSessions()
   set({ status: 'out', user: null })
 }

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, useParams, useSearchParams } from 'react-router-dom'
 import { useRecipe, getRecipe } from '../lib/recipeStore.js'
+import { getLastTab } from '../lib/lastTab.js'
 import {
   useCookProgress,
   getProgress,
@@ -69,7 +70,7 @@ export default function CookMode() {
       <main className="cook cook--missing">
         <h1 className="cook__missing-title">Recipe not found</h1>
         <p className="cook__muted">It may have been deleted, or the link is wrong.</p>
-        <Link to="/" className="cook__button">
+        <Link to={getLastTab()} className="cook__button">
           Back to recipes
         </Link>
       </main>

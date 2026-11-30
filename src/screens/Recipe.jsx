@@ -8,6 +8,7 @@ import PhotoControls from '../components/PhotoControls.jsx'
 import Dialog from '../components/Dialog.jsx'
 import { savePhoto, removePhoto } from '../lib/photos.js'
 import { videoLink } from '../lib/sourceLink.js'
+import { getLastTab } from '../lib/lastTab.js'
 import './Recipe.css'
 
 export default function Recipe() {
@@ -28,7 +29,7 @@ function RecipeScreen({ id }) {
       <main className="recipe recipe--missing">
         <h1 className="recipe__title">Recipe not found</h1>
         <p className="recipe__muted">It may have been deleted, or the link is wrong.</p>
-        <Link to="/" className="recipe__button">
+        <Link to={getLastTab()} className="recipe__button">
           Back to recipes
         </Link>
       </main>
@@ -52,7 +53,7 @@ function RecipeScreen({ id }) {
   return (
     <main className="recipe">
       <nav className="recipe__topbar">
-        <Link to="/" className="recipe__icon-button" aria-label="Back to recipes">
+        <Link to={getLastTab()} className="recipe__icon-button" aria-label="Back">
           <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
             <path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
           </svg>

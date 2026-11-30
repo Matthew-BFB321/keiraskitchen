@@ -5,6 +5,7 @@ import { getAllRecipes, addRecipe } from '../lib/recipeStore.js'
 import { findByTitle } from '../lib/duplicates.js'
 import { RecipeIntro, RecipeContent } from '../components/RecipeView.jsx'
 import DuplicateDialog from '../components/DuplicateDialog.jsx'
+import { getLastTab } from '../lib/lastTab.js'
 import './Import.css'
 
 export default function Import() {
@@ -88,7 +89,7 @@ export default function Import() {
   return (
     <main className="import">
       <nav className="import__topbar">
-        <Link to="/" className="import__icon-button" aria-label="Back to recipes">
+        <Link to={getLastTab()} className="import__icon-button" aria-label="Back">
           <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
             <path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
           </svg>

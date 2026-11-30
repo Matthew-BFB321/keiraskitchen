@@ -152,3 +152,23 @@ Home Screen", runs full-screen, works offline, and updates by simply deploying.
   `rice-bowls`), so the importer accepts either the id or the label.
 - Unused tags stay hidden in the Library chips, so the row only grows as her
   recipes use more tags. Recipe format rules bumped to v1.4.
+
+## 2026-11-30: Inspire home page and bottom tabs
+
+- Home (`/`) is now **Inspire**, a 3-column photo wall; the Library moves to
+  `/recipes`. A bottom tab bar switches between them and shows only on those
+  two screens (not on Recipe, Cook mode, Builder, Import or Login).
+- Inspire's order is shuffled **once per app session** and kept in memory
+  (`src/lib/tabSessions.js`), so coming back from a recipe looks the same.
+  Shuffle makes a new order. Recipes added since go first; deleted ones drop
+  out. A reload or relaunch shuffles again.
+- Both tabs remember their state for the session: Inspire its tag and scroll
+  position, Recipes its search text, tag and scroll position. Signing out
+  clears it.
+- Back from a recipe (and from Import, a new recipe in the Builder, or a
+  delete) returns to whichever tab she was last on (`src/lib/lastTab.js`), so
+  it survives a trip through Cook mode or Edit.
+- Every other screen now opens scrolled to the top (`ScrollToTop`); before,
+  a recipe could open part-way down after scrolling a long list.
+- Tiles use `loading="lazy"`; signed photo links still come in one batched
+  request, cached for 7 days.

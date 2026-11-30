@@ -8,8 +8,9 @@ import './RecipePhoto.css'
  * load, the placeholder simply stays: never a broken-image icon.
  * previewUrl (a local file being picked) wins over the saved photoUrl.
  * className gives the size and placeholder colour (e.g. recipe__photo).
+ * lazy: the browser only downloads the image as it nears the screen (grids).
  */
-export default function RecipePhoto({ photoUrl, previewUrl = null, className = '' }) {
+export default function RecipePhoto({ photoUrl, previewUrl = null, className = '', lazy = false }) {
   const signedUrl = usePhotoUrl(previewUrl ? null : photoUrl)
   const src = previewUrl ?? signedUrl
   const [loadedSrc, setLoadedSrc] = useState(null)
@@ -20,6 +21,8 @@ export default function RecipePhoto({ photoUrl, previewUrl = null, className = '
       {src && src !== failedSrc && (
         <img
           className={'recipe-photo__img' + (loadedSrc === src ? ' recipe-photo__img--loaded' : '')}
+          /* loading before src, so the browser knows it's lazy before it starts */
+          loading={lazy ? 'lazy' : undefined}
           src={src}
           alt=""
           decoding="async"

@@ -1,28 +1,50 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useRecipes } from '../lib/recipeStore.js'
 import { signOut } from '../lib/auth.js'
 import Dialog from '../components/Dialog.jsx'
 import { findTag } from '../config/tags.js'
 import { filterRecipes, recipeCountText, sortByTitle, usedTags } from '../lib/libraryFilters.js'
+import { getTabState, saveTabState } from '../lib/tabSessions.js'
+import { useTabScroll } from '../lib/useTabScroll.js'
+import { rememberTab } from '../lib/lastTab.js'
 import RecipeCard from '../components/RecipeCard.jsx'
-import Sheet from '../components/Sheet.jsx'
+import AddRecipeButton from '../components/AddRecipeButton.jsx'
 import AddRecipeOptions from '../components/AddRecipeOptions.jsx'
+import TagChips from '../components/TagChips.jsx'
 import './Library.css'
 
 export default function Library() {
   const recipes = useRecipes()
-  const [query, setQuery] = useState('')
-  const [tag, setTag] = useState(null)
-  const [addOpen, setAddOpen] = useState(false)
+  // Search and tag are kept for the session, so coming back looks the same
+  const [query, setQueryState] = useState(() => getTabState('recipes').query)
+  const [tag, setTagState] = useState(() => getTabState('recipes').tag)
   const [logoutOpen, setLogoutOpen] = useState(false)
   const navigate = useNavigate()
 
+  useEffect(() => rememberTab('/recipes'), [])
+  useTabScroll('recipes')
+
   const tags = useMemo(() => usedTags(recipes), [recipes])
-  const results = useMemo(() => sortByTitle(filterRecipes(recipes, { query, tag })), [recipes, query, tag])
+  // A saved tag that's no longer used by any recipe means All
+  const activeTag = tags.some((t) => t.id === tag) ? tag : null
+  const results = useMemo(
+    () => sortByTitle(filterRecipes(recipes, { query, tag: activeTag })),
+    [recipes, query, activeTag],
+  )
   const favourites = results.filter((r) => r.isFavourite)
   const others = results.filter((r) => !r.isFavourite)
-  const filtering = query.trim() !== '' || tag !== null
+  const filtering = query.trim() !== '' || activeTag !== null
+
+  function setQuery(next) {
+    setQueryState(next)
+    saveTabState('recipes', { query: next })
+  }
+
+  function setTag(next) {
+    setTagState(next)
+    saveTabState('recipes', { tag: next })
+  }
 
   function clearSearch() {
     setQuery('')
@@ -39,11 +61,7 @@ export default function Library() {
     <main className="library">
       <header className="library__header">
         <h1 className="library__title">Keira's Kitchen</h1>
-        <button type="button" className="library__add" aria-label="Add recipe" onClick={() => setAddOpen(true)}>
-          <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
-            <path d="M12 5v14M5 12h14" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
-          </svg>
-        </button>
+        <AddRecipeButton />
       </header>
 
       {recipes.length === 0 ? (
@@ -62,27 +80,7 @@ export default function Library() {
             onChange={(e) => setQuery(e.target.value)}
           />
 
-          <div className="library__chips" role="group" aria-label="Filter by tag">
-            <button
-              type="button"
-              className="library__chip"
-              aria-pressed={tag === null}
-              onClick={() => setTag(null)}
-            >
-              All
-            </button>
-            {tags.map((t) => (
-              <button
-                key={t.id}
-                type="button"
-                className="library__chip"
-                aria-pressed={tag === t.id}
-                onClick={() => setTag(tag === t.id ? null : t.id)}
-              >
-                {t.label}
-              </button>
-            ))}
-          </div>
+          <TagChips tags={tags} selected={activeTag} onSelect={setTag} />
 
           <p className="library__count" aria-live="polite">
             {recipeCountText(recipes.length, results.length, filtering)}
@@ -93,7 +91,7 @@ export default function Library() {
               <p className="library__empty-text">
                 No recipes match
                 {query.trim() && <> “{query.trim()}”</>}
-                {tag && <> in {findTag(tag)?.label}</>}.
+                {activeTag && <> in {findTag(activeTag)?.label}</>}.
               </p>
               <button type="button" className="library__clear" onClick={clearSearch}>
                 Clear search
@@ -107,10 +105,6 @@ export default function Library() {
           )}
         </>
       )}
-
-      <Sheet open={addOpen} title="Add a recipe" onClose={() => setAddOpen(false)}>
-        <AddRecipeOptions />
-      </Sheet>
 
       <button type="button" className="library__logout" onClick={() => setLogoutOpen(true)}>
         Log out

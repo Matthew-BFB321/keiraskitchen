@@ -1,0 +1,102 @@
+.backup {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-2);
+}
+
+/* Small and muted, like "Log out" below them */
+.backup__link {
+  min-height: var(--tap-min);
+  padding: 0 var(--space-4);
+  border: none;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--color-text-muted);
+  font: inherit;
+  font-size: var(--font-size-sm);
+  cursor: pointer;
+  transition: transform var(--press-duration) ease-out,
+    background-color var(--press-duration) ease-out;
+}
+
+.backup__link:active {
+  transform: scale(var(--press-scale));
+  background: var(--color-surface-pressed);
+}
+
+/* Hidden but still openable from a button or a label */
+.backup__file {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.backup__text,
+.backup__warning,
+.backup__muted {
+  margin: 0;
+}
+
+.backup__text {
+  font-weight: var(--font-weight-bold);
+}
+
+.backup__warning {
+  color: var(--color-text);
+}
+
+.backup__muted {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}
+
+.backup__bar {
+  height: var(--space-2);
+  overflow: hidden;
+  border-radius: var(--radius-sm);
+  background: var(--color-chip);
+}
+
+.backup__bar-fill {
+  height: 100%;
+  background: var(--color-primary);
+  transform-origin: left;
+  transition: transform var(--photo-fade-duration) ease-out;
+}
+
+.backup__button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--tap-min);
+  margin-top: var(--space-2);
+  padding: 0 var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  font-weight: var(--font-weight-bold);
+  cursor: pointer;
+  transition: transform var(--press-duration) ease-out,
+    background-color var(--press-duration) ease-out;
+}
+
+.backup__button:active {
+  transform: scale(var(--press-scale));
+  background: var(--color-surface-pressed);
+}
+
+.backup__button--primary {
+  border-color: var(--color-primary);
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.backup__button--primary:active {
+  background: var(--color-primary-pressed);
+}

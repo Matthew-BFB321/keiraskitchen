@@ -12,6 +12,7 @@ import RecipeCard from '../components/RecipeCard.jsx'
 import AddRecipeButton from '../components/AddRecipeButton.jsx'
 import AddRecipeOptions from '../components/AddRecipeOptions.jsx'
 import TagChips from '../components/TagChips.jsx'
+import BackupControls from '../components/BackupControls.jsx'
 import './Library.css'
 
 export default function Library() {
@@ -106,9 +107,12 @@ export default function Library() {
         </>
       )}
 
-      <button type="button" className="library__logout" onClick={() => setLogoutOpen(true)}>
-        Log out
-      </button>
+      <footer className="library__footer">
+        <BackupControls />
+        <button type="button" className="library__logout" onClick={() => setLogoutOpen(true)}>
+          Log out
+        </button>
+      </footer>
       <Dialog
         open={logoutOpen}
         title="Log out?"

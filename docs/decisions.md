@@ -172,3 +172,29 @@ Home Screen", runs full-screen, works offline, and updates by simply deploying.
   a recipe could open part-way down after scrolling a long list.
 - Tiles use `loading="lazy"`; signed photo links still come in one batched
   request, cached for 7 days.
+
+## 2026-11-30: Backups (with photos) and a Supabase keep-alive
+
+- **Backup file:** "Download backup" on the Recipes tab saves one JSON file,
+  `keiras-kitchen-backup-YYYY-MM-DD.json`, with every recipe in the
+  **internal schema** (not the import format) plus each stored photo as
+  base64. The internal schema keeps the UUIDs, which is what lets a restore
+  tell what's already in the app. CLAUDE.md rule 6 and
+  docs/recipe-format.md were updated to say so.
+- **Saving on iPhone:** preparing (downloading photos) and saving are two
+  taps, because iOS only opens the share sheet straight after a tap. On
+  iPhone/iPad the share sheet opens ("Save to Files"); elsewhere it's a
+  normal download. Photos that can't be fetched are counted and shown before
+  saving.
+- **Restore only adds:** it adds recipes whose id isn't in the app yet and
+  never updates or deletes, matching by id only (never title). Photos are
+  uploaded first, as they are, into the current user's folder; if one fails
+  the recipe is still added without it. It stops at the first recipe that
+  can't be saved; restoring again safely adds only what's still missing.
+- **Keep-alive:** `.github/workflows/keep-alive.yml` runs every 3 days (and
+  by hand) and makes one REST request with the anon key. RLS means it gets
+  an empty list; the query is the activity that keeps the free project from
+  pausing. It uses repository secrets `SUPABASE_URL` and `SUPABASE_ANON_KEY`,
+  never the service_role key. GitHub turns off scheduled workflows after 60
+  days without a commit to the repo (it emails first); re-enable it from the
+  Actions tab.

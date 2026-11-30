@@ -42,6 +42,7 @@ Personal recipe web app (installable PWA) for Keira. Purpose: get her from
 5. **All records use UUIDs** (`crypto.randomUUID()`) for recipes, ingredients
    and steps. Nothing is keyed or looked up by title. Order uses `position`,
    not array index or title.
-6. All recipe import, export and backup must follow docs/recipe-format.md.
-   Internal storage keeps its own schema (UUIDs, positions, timerSeconds);
-   the import format is converted on save.
+6. Recipe import and export follow docs/recipe-format.md. Full backups use
+   the backup file format in the same doc (internal schema, so ids survive,
+   with photos embedded). Internal storage keeps its own schema (UUIDs,
+   positions, timerSeconds); the import format is converted on save.

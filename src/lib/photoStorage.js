@@ -117,6 +117,13 @@ export async function uploadPhotoFile(path, blob, type) {
   if (error) throw error
 }
 
+// The photo file itself (for backups). Throws if it can't be fetched.
+export async function downloadPhotoFile(path) {
+  const { data, error } = await supabase.storage.from(PHOTO_BUCKET).download(path)
+  if (error || !data) throw error ?? new Error('No photo')
+  return data
+}
+
 // Best effort: a leftover file is private and harmless.
 export async function removePhotoFile(path) {
   try {

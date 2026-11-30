@@ -1,0 +1,37 @@
+# Keeps the free Supabase project from pausing (it pauses after a week with
+# no activity). Every 3 days it makes one small read through the REST API
+# with the public anon key. Row-level security means the answer is an empty
+# list, so no recipe data leaves Supabase; the query itself is the activity.
+# Needs repository secrets SUPABASE_URL and SUPABASE_ANON_KEY (never the
+# service_role key). Run it by hand from the Actions tab to check it.
+name: Supabase keep-alive
+
+on:
+  schedule:
+    - cron: '17 6 */3 * *' # 06:17 UTC (08:17 in South Africa) every 3 days
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Ping the Supabase REST API
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+        run: |
+          if [ -z "$SUPABASE_URL" ] || [ -z "$SUPABASE_ANON_KEY" ]; then
+            echo "::error::Add the repository secrets SUPABASE_URL and SUPABASE_ANON_KEY (Settings > Secrets and variables > Actions)."
+            exit 1
+          fi
+          status=$(curl --silent --show-error --output /dev/null --write-out '%{http_code}' --max-time 30 \
+            --header "apikey: $SUPABASE_ANON_KEY" \
+            "${SUPABASE_URL%/}/rest/v1/recipes?select=id&limit=1")
+          echo "Supabase answered HTTP $status"
+          if [ "$status" != "200" ]; then
+            echo "::error::Expected HTTP 200 from Supabase, got $status. Check the two secrets, and whether the project is paused in the Supabase dashboard."
+            exit 1
+          fi

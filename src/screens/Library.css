@@ -87,11 +87,16 @@
   background: var(--color-surface-pressed);
 }
 
-/* Small, out of the way at the very bottom */
-.library__logout {
-  align-self: center;
-  min-height: var(--tap-min);
+/* Backup and Log out: small, out of the way at the very bottom */
+.library__footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   margin-top: var(--space-6);
+}
+
+.library__logout {
+  min-height: var(--tap-min);
   padding: 0 var(--space-4);
   border: none;
   border-radius: var(--radius-md);

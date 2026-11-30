@@ -3,7 +3,8 @@ import './Sheet.css'
 
 /**
  * Bottom sheet. Closes on Escape, a tap on the backdrop, or the close
- * button (all call onClose). Long content scrolls inside the sheet.
+ * button (all call onClose; onClose may ignore them while busy). Long
+ * content scrolls inside the sheet.
  */
 export default function Sheet({ open, title, onClose, closeLabel = 'Cancel', children }) {
   const ref = useRef(null)
@@ -30,9 +31,12 @@ export default function Sheet({ open, title, onClose, closeLabel = 'Cancel', chi
       <div className="sheet__panel">
         <h2 id={titleId} className="sheet__title">{title}</h2>
         {children}
-        <button type="button" className="sheet__cancel" onClick={onClose}>
-          {closeLabel}
-        </button>
+        {/* closeLabel null: no close button (e.g. while something is saving) */}
+        {closeLabel && (
+          <button type="button" className="sheet__cancel" onClick={onClose}>
+            {closeLabel}
+          </button>
+        )}
       </div>
     </dialog>
   )

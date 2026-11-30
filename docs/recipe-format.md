@@ -1,7 +1,7 @@
 # Keira's Kitchen recipe format (v1.4 rules, format version 1)
 
-Every recipe entering the app (ChatGPT import, bulk import, backup
-restore) uses this JSON. The app validates it, shows a preview, then
+Every recipe entering the app from outside (ChatGPT import, bulk import)
+uses this JSON. Full backups use their own file, described at the end. The app validates it, shows a preview, then
 saves it, assigning its own UUIDs, positions and timerSeconds
 (timerMin x 60).
 
@@ -59,3 +59,31 @@ Example:
 {"text":"Make four wells, crack in the eggs, cover and cook until set.","timerMin":6}],
 "notes":"Add feta at the end if you have it.","source":"ChatGPT"}
 ```
+
+## Backup file (format "keiras-kitchen-backup", version 1)
+
+Made by "Download backup" on the Recipes tab and read by "Restore from
+backup". Unlike the import format above, it holds recipes exactly as the
+app stores them (internal schema), so their UUIDs survive and a restore can
+tell which recipes are already in the app. File name:
+`keiras-kitchen-backup-YYYY-MM-DD.json`.
+
+```json
+{"format":"keiras-kitchen-backup","version":1,"schemaVersion":1,
+"exportedAt":"2026-11-30T18:20:00.000Z","recipeCount":40,"photoCount":38,
+"recipes":[{"id":"…uuid…","title":"Bobotie","servings":6,"tags":["protein"],
+  "ingredients":[{"id":"…","position":1,"quantity":2,"unit":"tbsp","item":"sunflower oil","note":null,"group":null}],
+  "steps":[{"id":"…","position":1,"text":"…","timerSeconds":null}],
+  "photoUrl":"user-id/recipe-id.webp?v=…","isFavourite":true,"…":"…"}],
+"photos":{"…recipe uuid…":{"type":"image/webp","data":"…base64…"}}}
+```
+
+- schemaVersion: the internal recipe schema (src/lib/recipeRows.js).
+  A backup from a newer app version is refused with a plain message.
+- photos: each stored photo, keyed by recipe id, as base64 (image/webp or
+  image/jpeg). External photo links stay in photoUrl and aren't embedded.
+- Restore only adds recipes whose id isn't in the app yet; it never changes
+  or deletes anything. Their photos are uploaded again into the current
+  user's folder and photoUrl is rewritten to point there.
+- Damaged recipes in a file are skipped and counted; unknown tags are
+  dropped and at most 5 kept, as with imports.

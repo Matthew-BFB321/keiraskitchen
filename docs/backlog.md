@@ -13,4 +13,5 @@ Ideas, not commitments. Statuses: Later, Next, In progress, Done, Dropped.
 | 2026-11-19 | Smart servings | Suggest serving counts that keep eggs/cans whole and flag awkward amounts like ¾ egg. | Later  |
 | 2026-11-19 | Background timer alarms | Push notifications (needs a backend); web apps can't alarm reliably when the phone is locked or the app is in the background. | Later  |
 | 2026-11-20 | Remove /dev/import before the hand-over | Temporary developer page for testing ChatGPT output; the Import screen replaces it. | Later  |
-| 2026-11-29 | Backups include photos | Any backup/export must include the photo files in the `recipe-photos` bucket (linked by each recipe's photoUrl), not just the recipe data. | Later  |
+| 2026-11-29 | Backups include photos | Any backup/export must include the photo files in the `recipe-photos` bucket (linked by each recipe's photoUrl), not just the recipe data. Done: "Download backup" embeds them. | Done   |
+| 2026-11-30 | Backup reminder | A gentle nudge on the Recipes tab if there has been no backup for 30 days (the app would remember the last backup date on the phone). | Later  |

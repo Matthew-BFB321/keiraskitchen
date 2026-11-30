@@ -29,9 +29,15 @@ export function createFakeSupabase() {
           if (op === 'createSignedUrls') {
             return { data: args[0].map((path) => ({ path, signedUrl: `https://signed.example/${path}?token=t`, error: null })), error: null }
           }
+          if (op === 'download') return { data: new Blob([`photo of ${args[0]}`], { type: 'image/webp' }), error: null }
           return { data: {}, error: null }
         }
-        return { upload: call('upload'), remove: call('remove'), createSignedUrls: call('createSignedUrls') }
+        return {
+          upload: call('upload'),
+          remove: call('remove'),
+          createSignedUrls: call('createSignedUrls'),
+          download: call('download'),
+        }
       },
     },
     from(table) {

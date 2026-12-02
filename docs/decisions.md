@@ -192,9 +192,21 @@ Home Screen", runs full-screen, works offline, and updates by simply deploying.
   the recipe is still added without it. It stops at the first recipe that
   can't be saved; restoring again safely adds only what's still missing.
 - **Keep-alive:** `.github/workflows/keep-alive.yml` runs every 3 days (and
-  by hand) and makes one REST request with the anon key. RLS means it gets
-  an empty list; the query is the activity that keeps the free project from
-  pausing. It uses repository secrets `SUPABASE_URL` and `SUPABASE_ANON_KEY`,
+  by hand) and makes one REST request with the anon key: it calls
+  `public.keep_alive()` (see 2026-12-02 below). The database round trip is
+  the activity that keeps the free project from pausing. It uses repository secrets `SUPABASE_URL` and `SUPABASE_ANON_KEY`,
   never the service_role key. GitHub turns off scheduled workflows after 60
   days without a commit to the repo (it emails first); re-enable it from the
   Actions tab.
+
+## 2026-12-02: Keep-alive calls a keep_alive() function, not the recipes table
+
+- The first keep-alive read `recipes` with the anon key and got HTTP 401,
+  because 001 revokes all anon access to that table, which is intended.
+- Rather than open anything on `recipes`, `supabase/migrations/003_keep_alive.sql`
+  adds `public.keep_alive()`: `select 1`, no table access, `security invoker`,
+  `search_path` pinned to empty, execute only for anon and authenticated.
+  The workflow POSTs to `/rest/v1/rpc/keep_alive` and expects HTTP 200.
+- The `recipes` table, its policies and grants are unchanged.
+- On failure the workflow prints the HTTP status, the response body and a
+  hint (404 = run 003, 401/403 = key, 5xx = project paused).

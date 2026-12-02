@@ -1,7 +1,8 @@
 # Keeps the free Supabase project from pausing (it pauses after a week with
-# no activity). Every 3 days it makes one small read through the REST API
-# with the public anon key. Row-level security means the answer is an empty
-# list, so no recipe data leaves Supabase; the query itself is the activity.
+# no activity). Every 3 days it calls public.keep_alive() through the REST
+# API with the public anon key. That function (supabase/migrations/
+# 003_keep_alive.sql) returns 1 and reads no tables; anon still has no access
+# to recipes. The database round trip is the activity.
 # Needs repository secrets SUPABASE_URL and SUPABASE_ANON_KEY (never the
 # service_role key). Run it by hand from the Actions tab to check it.
 name: Supabase keep-alive
@@ -18,7 +19,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - name: Ping the Supabase REST API
+      - name: Call keep_alive() on Supabase
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
@@ -27,11 +28,25 @@ jobs:
             echo "::error::Add the repository secrets SUPABASE_URL and SUPABASE_ANON_KEY (Settings > Secrets and variables > Actions)."
             exit 1
           fi
-          status=$(curl --silent --show-error --output /dev/null --write-out '%{http_code}' --max-time 30 \
+          body_file=$(mktemp)
+          status=$(curl --silent --show-error --output "$body_file" --write-out '%{http_code}' --max-time 30 \
+            --request POST \
             --header "apikey: $SUPABASE_ANON_KEY" \
-            "${SUPABASE_URL%/}/rest/v1/recipes?select=id&limit=1")
-          echo "Supabase answered HTTP $status"
-          if [ "$status" != "200" ]; then
-            echo "::error::Expected HTTP 200 from Supabase, got $status. Check the two secrets, and whether the project is paused in the Supabase dashboard."
-            exit 1
+            --header "Content-Type: application/json" \
+            --data '{}' \
+            "${SUPABASE_URL%/}/rest/v1/rpc/keep_alive") || status="no answer (curl exit $?)"
+          body=$(head -c 2000 "$body_file")
+          if [ "$status" = "200" ]; then
+            echo "Supabase answered HTTP 200: $body"
+            exit 0
           fi
+          echo "Supabase answered HTTP $status"
+          echo "Response body: ${body:-(empty)}"
+          case "$status" in
+            404) hint="The keep_alive function wasn't found. Run supabase/migrations/003_keep_alive.sql in the SQL Editor." ;;
+            401|403) hint="The key was refused. Check that SUPABASE_ANON_KEY is the anon/publishable key and that 003_keep_alive.sql has been run." ;;
+            5*) hint="Supabase is unavailable; the project may be paused. Check the Supabase dashboard." ;;
+            *) hint="Check the SUPABASE_URL secret (e.g. https://abcd1234.supabase.co) and the response body above." ;;
+          esac
+          echo "::error::Keep-alive failed with HTTP $status. $hint"
+          exit 1

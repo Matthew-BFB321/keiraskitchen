@@ -23,6 +23,8 @@
   --color-chip-selected: #4a4a4a;
   --color-on-chip-selected: #ffffff;
   --color-step-current: #4a4a4a;   /* cook mode: border on the current step */
+  --color-step-chip: #e2e2e2;      /* cook mode: ingredient amounts under a step (placeholder) */
+  --color-on-step-chip: #1f1f1f;
 
   /* Shadows */
   --shadow-sheet: 0 -4px 24px rgba(0, 0, 0, 0.15);
@@ -36,6 +38,7 @@
   --font-size-lg: 1.25rem;
   --font-size-xl: 1.5rem;
   --font-size-cook: 1.25rem;      /* cook mode step text, 20px */
+  --font-size-step-chip: 0.9375rem; /* cook mode ingredient chips, 15px (placeholder) */
   --font-weight-normal: 400;
   --font-weight-bold: 600;
   --line-height: 1.5;

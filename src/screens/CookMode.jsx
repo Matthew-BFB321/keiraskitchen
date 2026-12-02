@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useParams, useSearchParams } from 'react-router-dom'
 import { useRecipe, getRecipe } from '../lib/recipeStore.js'
 import { getLastTab } from '../lib/lastTab.js'
@@ -22,6 +22,7 @@ import {
 import { remainingMs, isFinished, formatCountdown } from '../lib/cookTimers.js'
 import { formatAmount, groupIngredients, scaleQuantity } from '../lib/quantities.js'
 import { formatTotalTime } from '../lib/libraryFilters.js'
+import { matchStepIngredients, chipLabel } from '../lib/stepIngredients.js'
 import { unlockAudio } from '../lib/alarm.js'
 import { useNow } from '../lib/useNow.js'
 import { useWakeLock } from '../lib/useWakeLock.js'
@@ -59,6 +60,12 @@ export default function CookMode() {
   }, [id, start])
 
   const servings = parseServings(searchParams.get('servings')) ?? progress.servings ?? recipe?.servings ?? 1
+
+  // Which ingredients each step mentions; worked out once per recipe version.
+  const stepMatches = useMemo(
+    () => new Map((recipe?.steps ?? []).map((s) => [s.id, matchStepIngredients(s.text, recipe.ingredients)])),
+    [recipe?.steps, recipe?.ingredients],
+  )
 
   // Remember the servings so the Recipe screen's "Back to cooking" pill can return here.
   useEffect(() => {
@@ -188,6 +195,15 @@ export default function CookMode() {
               <div className="cook__step-body">
                 <p className="cook__step-number">Step {step.position}</p>
                 <p className="cook__step-text">{step.text}</p>
+                {stepMatches.get(step.id)?.length > 0 && (
+                  <ul className="cook__chips" aria-label="Ingredients for this step">
+                    {stepMatches.get(step.id).map((m) => (
+                      <li key={m.ingredient.id} className="cook__chip">
+                        {chipLabel(m.ingredient, recipe.servings, servings, m)}
+                      </li>
+                    ))}
+                  </ul>
+                )}
                 {step.timerSeconds != null && !hasTimer && (
                   <button
                     type="button"

@@ -239,6 +239,25 @@
   line-height: 1.45;
 }
 
+/* Ingredient amounts the step mentions: information only, not tappable */
+.cook__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cook__chip {
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-sm);
+  background: var(--color-step-chip);
+  color: var(--color-on-step-chip);
+  font-size: var(--font-size-step-chip);
+  line-height: var(--line-height);
+}
+
 .cook__start-timer {
   align-self: flex-start;
   min-height: var(--tap-min-cook);

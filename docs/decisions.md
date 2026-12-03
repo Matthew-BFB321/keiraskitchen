@@ -235,3 +235,11 @@ Home Screen", runs full-screen, works offline, and updates by simply deploying.
   "Recipes", and the search field has a magnifier icon.
 - `design/` (mockups and drawings) is committed as source material only; the
   app never imports or bundles anything from it.
+
+## 2026-12-03: Photo editing lives in the builder
+
+- The Recipe screen shows a finished recipe: with a photo, there are no
+  photo buttons on or around it. Change photo and Remove photo (with its
+  confirmation) are in Edit (the builder), alongside Add photo.
+- Without a photo, the Recipe screen keeps one small "Add a photo" button in
+  the empty photo area, using the same upload as before.

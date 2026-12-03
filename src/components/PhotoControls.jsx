@@ -7,8 +7,9 @@ import './PhotoControls.css'
  * Add / Change / Remove photo. Opens the phone's normal photo picker
  * (library, camera or files; no forced camera). Offline, it explains
  * instead of opening the picker.
- *   layout="overlay": sits on the photo (Recipe screen)
- *   layout="inline":  a row under the photo (builder)
+ *   layout="overlay": "Add a photo" centred in the empty photo area (Recipe
+ *                     screen; only shown when there's no photo)
+ *   layout="inline":  Add / Change / Remove in a row under the photo (builder)
  */
 export default function PhotoControls({ hasPhoto, busy = false, onPick, onRemove, layout = 'overlay' }) {
   const inputRef = useRef(null)
@@ -45,7 +46,7 @@ export default function PhotoControls({ hasPhoto, busy = false, onPick, onRemove
         </>
       ) : (
         <button type="button" className="btn btn--secondary photo-controls__button" onClick={openPicker}>
-          Add photo
+          {layout === 'overlay' ? 'Add a photo' : 'Add photo'}
         </button>
       )}
     </div>

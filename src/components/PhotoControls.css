@@ -3,14 +3,9 @@
   gap: var(--space-2);
 }
 
-/* On the Recipe screen photo: bottom-right corner, or centred when empty */
+/* Recipe screen, no photo yet: centred in the empty photo area */
 .photo-controls--overlay {
   position: absolute;
-  right: var(--space-2);
-  bottom: var(--space-3);
-}
-
-.photo-controls--overlay.photo-controls--empty {
   inset: 0;
   align-items: center;
   justify-content: center;

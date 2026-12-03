@@ -1,3 +1,4 @@
+/* Flat round button: a terracotta heart with an ink outline */
 .heart-button {
   flex: none;
   display: flex;
@@ -13,6 +14,10 @@
   cursor: pointer;
   transition: transform var(--press-duration) ease-out,
     background-color var(--press-duration) ease-out;
+}
+
+.heart-button path {
+  stroke: var(--color-outline);
 }
 
 .heart-button:active {

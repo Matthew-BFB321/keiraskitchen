@@ -1,6 +1,6 @@
 import { formatTotalTime } from '../lib/libraryFilters.js'
 import { formatAmount, groupIngredients, scaleQuantity } from '../lib/quantities.js'
-import { findTag } from '../config/tags.js'
+import { findTag, tagChipClass } from '../config/tags.js'
 import RecipePhoto from './RecipePhoto.jsx'
 import '../screens/Recipe.css'
 
@@ -17,7 +17,7 @@ export function RecipeIntro({ recipe, photoControls = null }) {
     recipe.cookMin != null && `Cook ${formatTotalTime(null, recipe.cookMin)}`,
     (recipe.prepMin != null || recipe.cookMin != null) && `Total ${formatTotalTime(recipe.prepMin, recipe.cookMin)}`,
   ].filter(Boolean)
-  const tagLabels = recipe.tags.map(findTag).filter(Boolean).map((t) => t.label)
+  const tags = recipe.tags.map(findTag).filter(Boolean)
 
   return (
     <>
@@ -30,10 +30,10 @@ export function RecipeIntro({ recipe, photoControls = null }) {
         <h1 className="recipe__title">{recipe.title}</h1>
         {recipe.description && <p className="recipe__muted">{recipe.description}</p>}
         {times.length > 0 && <p className="recipe__meta">{times.join(' · ')}</p>}
-        {tagLabels.length > 0 && (
+        {tags.length > 0 && (
           <ul className="recipe__tags">
-            {tagLabels.map((label) => (
-              <li key={label} className="recipe__tag">{label}</li>
+            {tags.map((t) => (
+              <li key={t.id} className={`recipe__tag ${tagChipClass(t)}`}>{t.label}</li>
             ))}
           </ul>
         )}
@@ -52,7 +52,7 @@ export function RecipeContent({ recipe, servings = recipe.servings }) {
         <h2 className="recipe__heading">Ingredients</h2>
         {groupIngredients(recipe.ingredients).map(({ group, items }) => (
           <div key={group ?? '_ungrouped'}>
-            {group && <h3 className="recipe__group">{group}</h3>}
+            {group && <h3 className="hand recipe__group">{group}</h3>}
             <ul className="recipe__ingredients">
               {items.map((ing) => {
                 const amount = formatAmount(scaleQuantity(ing.quantity, recipe.servings, servings), ing.unit)

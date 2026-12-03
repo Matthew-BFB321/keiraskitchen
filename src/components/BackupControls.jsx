@@ -127,7 +127,7 @@ function SheetBody({ step, onSave, onRestore, onPickAgain }) {
             </p>
           )}
           <p className="backup__muted">On iPhone, choose “Save to Files” and keep it somewhere you'll find it.</p>
-          <button type="button" className="backup__button backup__button--primary" onClick={onSave}>
+          <button type="button" className="btn btn--primary backup__button" onClick={onSave}>
             Save backup file
           </button>
         </>
@@ -147,7 +147,7 @@ function SheetBody({ step, onSave, onRestore, onPickAgain }) {
           ) : (
             <>
               <p className="backup__muted">Recipes already in the app are left exactly as they are.</p>
-              <button type="button" className="backup__button backup__button--primary" onClick={onRestore}>
+              <button type="button" className="btn btn--primary backup__button" onClick={onRestore}>
                 Add missing recipes
               </button>
             </>
@@ -183,7 +183,7 @@ function SheetBody({ step, onSave, onRestore, onPickAgain }) {
           <p className="backup__warning">{step.message}</p>
           {step.retryPick && (
             // A label around its own input: the page behind the open sheet can't be clicked
-            <label className="backup__button">
+            <label className="btn btn--secondary backup__button">
               Choose another file
               <input type="file" accept=".json,application/json" className="backup__file" onChange={onPickAgain} />
             </label>

@@ -89,7 +89,7 @@ export default function Import() {
   return (
     <main className="import">
       <nav className="import__topbar">
-        <Link to={getLastTab()} className="import__icon-button" aria-label="Back">
+        <Link to={getLastTab()} className="icon-btn import__icon-button" aria-label="Back">
           <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
             <path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
@@ -103,7 +103,7 @@ export default function Import() {
             In ChatGPT, say "save for Keira's Kitchen", tap Copy on the code box, then come back here.
           </p>
 
-          <button ref={pasteButtonRef} type="button" className="import__button import__button--primary import__button--large" onClick={pasteFromClipboard}>
+          <button ref={pasteButtonRef} type="button" className="btn btn--primary import__button import__button--large" onClick={pasteFromClipboard}>
             Paste from clipboard
           </button>
           {hint && (
@@ -114,7 +114,7 @@ export default function Import() {
 
           <textarea
             ref={textRef}
-            className="import__input"
+            className="input import__input"
             rows={6}
             value={text}
             placeholder="…or paste here"
@@ -128,7 +128,7 @@ export default function Import() {
       )}
 
       {result && !result.ok && (
-        <section className="import__problems" role="alert">
+        <section className="card import__problems" role="alert">
           <h2 className="import__problems-title">This didn't work</h2>
           <ul className="import__list">
             {result.errors.map((error, i) => (
@@ -136,7 +136,7 @@ export default function Import() {
             ))}
           </ul>
           <p className="import__muted">Ask ChatGPT to "save for Keira's Kitchen" again.</p>
-          <button type="button" className="import__button" onClick={startAgain}>
+          <button type="button" className="btn btn--secondary import__button" onClick={startAgain}>
             Start again
           </button>
         </section>
@@ -145,7 +145,7 @@ export default function Import() {
       {passed && (
         <>
           {result.fixes.length > 0 && (
-            <details className="import__fixes">
+            <details className="card import__fixes">
               <summary className="import__fixes-summary">
                 Tidied up {result.fixes.length} {result.fixes.length === 1 ? 'thing' : 'things'}
               </summary>
@@ -166,17 +166,17 @@ export default function Import() {
           </div>
 
           <div className="import__actions">
-            <button type="button" className="import__button import__button--primary import__button--large" onClick={handleSave}>
+            <button type="button" className="btn btn--primary import__button import__button--large" onClick={handleSave}>
               Save recipe
             </button>
             <button
               type="button"
-              className="import__button"
+              className="btn btn--secondary import__button"
               onClick={() => navigate('/builder', { state: { draft: result.recipe } })}
             >
               Edit before saving
             </button>
-            <button type="button" className="import__button" onClick={startAgain}>
+            <button type="button" className="btn btn--secondary import__button" onClick={startAgain}>
               Start again
             </button>
           </div>

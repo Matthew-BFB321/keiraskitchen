@@ -1,47 +1,94 @@
 /*
- * Keira's Kitchen theme: the single source of all colours, fonts, spacing
- * and radii. Components must use these variables, never raw values.
- * Placeholder neutral grey palette; real palette to come.
+ * Keira's Kitchen theme ("Homey"): the single source of all colours, fonts,
+ * spacing, radii, borders and shadows. Components must use these variables,
+ * never raw values. Fonts are self-hosted (@fontsource, imported in main.jsx)
+ * so they work offline.
+ *
+ * Contrast (WCAG): ink on linen 13.6, muted on linen 5.2 / on card 5.8 / on
+ * butter 4.7, white on accent 4.8, accent on card 4.7, hand (accent dark) on
+ * linen 7.0, destructive on card 7.1. Muted text never goes on blush (4.3),
+ * and accent text never on linen (4.2): use --color-hand there.
  */
 :root {
-  /* Colours */
-  --color-bg: #f2f2f2;            /* also in index.html theme-color + manifest */
-  --color-surface: #ffffff;
-  --color-surface-pressed: #e4e4e4;
-  --color-border: #d0d0d0;
-  --color-text: #1f1f1f;
-  --color-text-muted: #6b6b6b;
-  --color-primary: #4a4a4a;
-  --color-primary-pressed: #333333;
-  --color-on-primary: #ffffff;
-  --color-destructive: #c62828;   /* only for actions that lose data */
-  --color-destructive-pressed: #a11f1f;
-  --color-on-destructive: #ffffff;
-  --color-scrim: rgba(0, 0, 0, 0.45);
-  --color-photo-placeholder: #d6d6d6;
-  --color-chip: #e2e2e2;
-  --color-chip-selected: #4a4a4a;
-  --color-on-chip-selected: #ffffff;
-  --color-step-current: #4a4a4a;   /* cook mode: border on the current step */
-  --color-step-chip: #e2e2e2;      /* cook mode: ingredient amounts under a step (placeholder) */
-  --color-on-step-chip: #1f1f1f;
+  /* Palette */
+  --color-linen: #F7EFE4;         /* also in index.html theme-color + manifest */
+  --color-card: #FFFBF5;
+  --color-ink: #3B2A20;           /* text and outlines */
+  --color-muted: #75604F;
+  --color-lines: #E3D3BE;
+  --color-ruled: #EFE4D4;
+  --color-accent: #B8553A;        /* terracotta */
+  --color-on-accent: #FFFFFF;
+  --color-accent-dark: #87391F;
+  --color-blush: #F3D6CC;
+  --color-butter: #F4E3B5;
+  --color-sage: #DCE5D0;
+  --color-danger-text: #A3262A;   /* destructive actions: text only, never a fill */
 
-  /* Shadows */
-  --shadow-sheet: 0 -4px 24px rgba(0, 0, 0, 0.15);
+  /* Roles (components use these) */
+  --color-bg: var(--color-linen);
+  --color-surface: var(--color-card);
+  --color-surface-pressed: var(--color-ruled);
+  --color-border: var(--color-lines);          /* quiet separators */
+  --color-outline: var(--color-ink);           /* buttons, cards, inputs, chips */
+  --color-text: var(--color-ink);
+  --color-text-muted: var(--color-muted);
+  --color-hand: var(--color-accent-dark);      /* handwritten labels on linen */
+  --color-primary: var(--color-accent);
+  --color-primary-pressed: var(--color-accent-dark);
+  --color-on-primary: var(--color-on-accent);
+  --color-destructive: var(--color-danger-text); /* only for actions that lose data */
+  --color-scrim: rgba(59, 42, 32, 0.45);       /* ink at 45% */
+  --color-photo-placeholder: var(--color-ruled);
+  --color-chip: var(--color-card);
+  --color-chip-selected: var(--color-accent);
+  --color-on-chip-selected: var(--color-on-accent);
+  --color-step-current: var(--color-ink);      /* cook mode: border on the current step */
+  --color-step-chip: var(--color-butter);      /* cook mode: ingredient amounts under a step */
+  --color-on-step-chip: var(--color-ink);
+
+  /* Tag colours (src/config/tags.js picks one per tag) */
+  --color-tag-butter: var(--color-butter);
+  --color-tag-blush: var(--color-blush);
+  --color-tag-sage: var(--color-sage);
+  --color-tag-surface: var(--color-card);
+
+  /* Borders */
+  --border-hair: 1px;             /* quiet separators */
+  --border-thin: 1.5px;           /* cards, chips */
+  --border-thick: 2px;            /* buttons, inputs, current step */
+
+  /* Shadows (solid, "raised" look) */
+  --shadow-raised: 0 4px 0 var(--color-ink);       /* primary buttons, current step */
+  --shadow-raised-sm: 0 3px 0 var(--color-ink);    /* secondary and round buttons */
+  --shadow-chip: 0 2px 0 var(--color-ink);         /* selected chip */
+  --shadow-pressed: 0 1px 0 var(--color-ink);
+  --shadow-sheet: 0 -4px 24px rgba(59, 42, 32, 0.15);
+  --shadow-bar: 0 1px 0 var(--color-lines);        /* under sticky headers */
 
   /* Fonts */
-  --font-body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --font-heading: var(--font-body);
+  --font-body: "Nunito", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Young Serif", Georgia, "Times New Roman", serif;
+  --font-hand: "Caveat", "Segoe Print", cursive; /* small accents only, never step text */
   --font-size-xs: 0.75rem;        /* tab bar labels */
   --font-size-sm: 0.875rem;
   --font-size-md: 1rem;
   --font-size-lg: 1.25rem;
-  --font-size-xl: 1.5rem;
+  --font-size-xl: 1.625rem;       /* recipe title */
+  --font-size-title: 1.875rem;    /* screen titles */
+  --font-size-hand: 1.375rem;     /* handwritten labels */
   --font-size-cook: 1.25rem;      /* cook mode step text, 20px */
-  --font-size-step-chip: 0.9375rem; /* cook mode ingredient chips, 15px (placeholder) */
+  --font-size-step-chip: 0.9375rem; /* cook mode ingredient chips, 15px */
+  --font-size-countdown: 1.625rem;
   --font-weight-normal: 400;
-  --font-weight-bold: 600;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --font-weight-heavy: 800;       /* buttons, card titles */
+  --font-weight-display: 400;     /* Young Serif has one weight */
   --line-height: 1.5;
+  --line-height-tight: 1.15;
+  --line-height-snug: 1.3;
+  --line-height-step: 1.45;
 
   /* Spacing */
   --space-1: 4px;
@@ -52,13 +99,19 @@
   --space-6: 32px;
 
   /* Radii */
-  --radius-sm: 6px;
-  --radius-md: 12px;
-  --radius-lg: 20px;
+  --radius-sm: 8px;
+  --radius-md: 14px;              /* inputs, small cards */
+  --radius-lg: 18px;              /* buttons */
+  --radius-card: 16px;
+  --radius-pill: 999px;
 
-  /* Tap targets */
+  /* Sizes */
   --tap-min: 44px;
   --tap-min-cook: 56px;
+  --thumb-size: 64px;             /* recipe card photo */
+  --tick-size-small: 28px;        /* ingredient checklist tick */
+  --step-number-size: 28px;       /* Recipe screen step number */
+  --panel-max-width: 400px;       /* dialogs and toasts */
 
   /* Bottom tab bar (plus the iPhone safe area) */
   --tab-bar-height: 56px;
@@ -66,7 +119,13 @@
   /* Inspire photo grid */
   --tile-gap: 2px;
 
-  /* Press feedback */
+  /* States */
+  --opacity-done: 0.55;           /* finished steps, got ingredients */
+  --opacity-disabled: 0.45;
+  --opacity-tile-pressed: 0.7;
+
+  /* Press feedback: raised controls move down; flat ones change background */
+  --press-offset: 3px;
   --press-scale: 0.97;
   --press-duration: 80ms;
 
@@ -82,6 +141,8 @@ body {
   font-family: var(--font-body);
   font-size: var(--font-size-md);
   line-height: var(--line-height);
+  /* Young Serif and Caveat have one weight each: never fake a bold */
+  font-synthesis: none;
 }
 
 *,
@@ -96,4 +157,12 @@ body {
   /* Keep content clear of the iPhone notch / home indicator */
   padding: env(safe-area-inset-top) env(safe-area-inset-right)
     env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+
+/* Buttons and inputs use the body font unless a component says otherwise */
+button,
+input,
+textarea,
+select {
+  font-family: inherit;
 }

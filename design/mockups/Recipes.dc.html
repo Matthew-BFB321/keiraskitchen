@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Recipes</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&amp;family=Nunito:wght@400;600;700;800&amp;family=Caveat:wght@600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#B8553A}a:hover{color:#87391F}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; position: relative; overflow: hidden; background: #F7EFE4; color: #3B2A20; font-family: 'Nunito', sans-serif; display: flex; flex-direction: column">
+<div style="padding: 16px 20px 0; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; align-items: center; justify-content: space-between">
+<h1 style="margin: 0; font-family: 'Young Serif', serif; font-size: 30px; font-weight: 400">Recipes</h1>
+<div style="width: 64px; height: 48px; box-sizing: border-box; flex-shrink: 0; border: 2px dashed #B8553A; border-radius: 12px; background: #FDF3E8; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; text-align: center; padding: 4px; "><span style="font-family: 'Caveat', cursive; font-size: 18px; font-weight: 700; color: #B8553A; line-height: 1">Your drawing: doodle</span></div>
+</div>
+<label style="display: flex; align-items: center; gap: 10px; height: 48px; padding: 0 14px; border-radius: 14px; border: 2px solid #3B2A20; background: #FFFBF5; color: #75604F"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg><input placeholder="Search a recipe or ingredient" style="border: none; background: transparent; font-family: 'Nunito', sans-serif; font-size: 15px; color: #3B2A20; flex: 1; min-width: 0; outline: none"></label>
+<div style="display: flex; gap: 8px; overflow: hidden; padding-bottom: 3px"><span style="padding: 7px 14px; border-radius: 999px; border: 1.5px solid #3B2A20; font-size: 14px; font-weight: 800; background: #B8553A; color: #FFFFFF; white-space: nowrap; box-shadow: 0 2px 0 #3B2A20">All</span><span style="padding: 7px 14px; border-radius: 999px; border: 1.5px solid #3B2A20; font-size: 14px; font-weight: 700; background: #F4E3B5; color: #3B2A20; white-space: nowrap">Quick</span><span style="padding: 7px 14px; border-radius: 999px; border: 1.5px solid #3B2A20; font-size: 14px; font-weight: 700; background: #F3D6CC; color: #3B2A20; white-space: nowrap">Spicy</span><span style="padding: 7px 14px; border-radius: 999px; border: 1.5px solid #3B2A20; font-size: 14px; font-weight: 700; background: #FFFBF5; color: #3B2A20; white-space: nowrap">Creamy</span><span style="padding: 7px 14px; border-radius: 999px; border: 1.5px solid #3B2A20; font-size: 14px; font-weight: 700; background: #F4E3B5; color: #3B2A20; white-space: nowrap">Pasta</span><span style="padding: 7px 14px; border-radius: 999px; border: 1.5px solid #3B2A20; font-size: 14px; font-weight: 700; background: #DCE5D0; color: #3B2A20; white-space: nowrap">Noodles</span></div>
+<span style="font-family: 'Caveat', cursive; font-size: 24px; font-weight: 700; color: #B8553A; line-height: 1">Favourites</span>
+<div style="display: flex; gap: 12px; overflow: hidden; padding-bottom: 4px">
+<div style="width: 158px; flex-shrink: 0; background: #FFFBF5; border: 1.5px solid #3B2A20; border-radius: 14px; overflow: hidden; box-shadow: 0 3px 0 #3B2A20">
+<div style="height: 100px; background: #E9C3A8"></div>
+<div style="padding: 8px 10px 10px; display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 14px; font-weight: 800; line-height: 1.2">Spicy Garlic Sesame Steak Ramen</span>
+<span style="font-size: 12px; font-weight: 600; color: #75604F">30 min</span>
+</div></div>
+<div style="width: 158px; flex-shrink: 0; background: #FFFBF5; border: 1.5px solid #3B2A20; border-radius: 14px; overflow: hidden; box-shadow: 0 3px 0 #3B2A20">
+<div style="height: 100px; background: #C9D3B6"></div>
+<div style="padding: 8px 10px 10px; display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 14px; font-weight: 800; line-height: 1.2">Creamy honey Sriracha coconut chicken</span>
+<span style="font-size: 12px; font-weight: 600; color: #75604F">35 min</span>
+</div></div>
+<div style="width: 158px; flex-shrink: 0; background: #FFFBF5; border: 1.5px solid #3B2A20; border-radius: 14px; overflow: hidden; box-shadow: 0 3px 0 #3B2A20">
+<div style="height: 100px; background: #E3B99B"></div>
+<div style="padding: 8px 10px 10px; display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 14px; font-weight: 800; line-height: 1.2">Teriyaki Garlic Butter Noodles</span>
+<span style="font-size: 12px; font-weight: 600; color: #75604F">20 min</span>
+</div></div>
+</div>
+<div style="display: flex; align-items: baseline; justify-content: space-between">
+<span style="font-family: 'Caveat', cursive; font-size: 24px; font-weight: 700; color: #B8553A; line-height: 1">All recipes</span>
+<span style="font-size: 13px; font-weight: 700; color: #75604F">20 recipes</span>
+</div>
+<div style="display: flex; flex-direction: column">
+<div style="display: flex; gap: 12px; align-items: center; padding: 8px 0; border-bottom: 1px solid #E8DACA">
+<div style="width: 60px; height: 60px; flex-shrink: 0; border-radius: 10px; background: #D9C7A0"></div>
+<div style="display: flex; flex-direction: column; gap: 3px; min-width: 0">
+<span style="font-size: 15px; font-weight: 800; line-height: 1.2">Air Fryer Crispy Rice Squares with Spicy Tuna</span>
+<span style="font-size: 12px; font-weight: 600; color: #75604F">40 min · Spicy</span>
+</div></div>
+<div style="display: flex; gap: 12px; align-items: center; padding: 8px 0; border-bottom: 1px solid #E8DACA">
+<div style="width: 60px; height: 60px; flex-shrink: 0; border-radius: 10px; background: #EBCFC4"></div>
+<div style="display: flex; flex-direction: column; gap: 3px; min-width: 0">
+<span style="font-size: 15px; font-weight: 800; line-height: 1.2">Chilli Oil Garlic Butter Noodles</span>
+<span style="font-size: 12px; font-weight: 600; color: #75604F">15 min · Quick, Noodles</span>
+</div></div>
+<div style="display: flex; gap: 12px; align-items: center; padding: 8px 0; border-bottom: 1px solid #E8DACA">
+<div style="width: 60px; height: 60px; flex-shrink: 0; border-radius: 10px; background: #D6CDB8"></div>
+<div style="display: flex; flex-direction: column; gap: 3px; min-width: 0">
+<span style="font-size: 15px; font-weight: 800; line-height: 1.2">Creamy Chilli Oil Shrimp Pasta</span>
+<span style="font-size: 12px; font-weight: 600; color: #75604F">25 min · Creamy, Pasta</span>
+</div></div>
+</div>
+</div>
+<nav aria-label="Main" style="position: absolute; left: 0; right: 0; bottom: 0; padding: 10px 20px 22px; background: #F7EFE4; border-top: 1.5px solid #E3D3BE; display: flex; gap: 12px"><a href="#" style="flex: 1; height: 52px; border-radius: 16px; display: flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none; font-weight: 800; font-size: 16px; background: transparent; color: #3B2A20; border: 2px solid transparent"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"></path></svg>Inspire</a><a href="#" style="flex: 1; height: 52px; border-radius: 16px; display: flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none; font-weight: 800; font-size: 16px; background: #B8553A; color: #FFFFFF; border: 2px solid #3B2A20; box-shadow: 0 3px 0 #3B2A20"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"></path><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"></path></svg>Recipes</a></nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

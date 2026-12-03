@@ -7,7 +7,7 @@
 .photo-controls--overlay {
   position: absolute;
   right: var(--space-2);
-  bottom: var(--space-2);
+  bottom: var(--space-3);
 }
 
 .photo-controls--overlay.photo-controls--empty {
@@ -16,32 +16,21 @@
   justify-content: center;
 }
 
-.photo-controls__button,
+/* Buttons: .btn .btn--secondary, a little smaller */
+.photo-controls__button {
+  padding: 0 var(--space-3);
+  font-size: var(--font-size-sm);
+}
+
 .photo-controls__status {
   display: flex;
   align-items: center;
   min-height: var(--tap-min);
   padding: 0 var(--space-3);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
+  border: var(--border-thick) solid var(--color-outline);
+  border-radius: var(--radius-lg);
   background: var(--color-surface);
-  color: var(--color-text);
-  font: inherit;
+  color: var(--color-text-muted);
   font-size: var(--font-size-sm);
   font-weight: var(--font-weight-bold);
-}
-
-.photo-controls__button {
-  cursor: pointer;
-  transition: transform var(--press-duration) ease-out,
-    background-color var(--press-duration) ease-out;
-}
-
-.photo-controls__button:active {
-  transform: scale(var(--press-scale));
-  background: var(--color-surface-pressed);
-}
-
-.photo-controls__status {
-  color: var(--color-text-muted);
 }

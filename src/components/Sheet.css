@@ -8,6 +8,11 @@
   color: var(--color-text);
 }
 
+/* The sheet itself takes focus when opened; its buttons show the focus ring */
+.sheet:focus-visible {
+  outline: none;
+}
+
 .sheet::backdrop {
   background: var(--color-scrim);
 }
@@ -19,27 +24,30 @@
   max-height: 85dvh;
   overflow-y: auto;
   padding: var(--space-5) var(--space-4) calc(var(--space-4) + env(safe-area-inset-bottom));
-  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  border: var(--border-thick) solid var(--color-outline);
+  border-bottom: none;
+  border-radius: var(--radius-card) var(--radius-card) 0 0;
   background: var(--color-surface);
   box-shadow: var(--shadow-sheet);
 }
 
 .sheet__title {
   margin: 0 0 var(--space-2);
-  font-family: var(--font-heading);
+  font-family: var(--font-display);
   font-size: var(--font-size-lg);
-  font-weight: var(--font-weight-bold);
+  font-weight: var(--font-weight-display);
 }
 
+/* Quiet text button: Cancel / Close */
 .sheet__cancel {
   min-height: var(--tap-min);
   margin-top: var(--space-2);
   border: none;
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-lg);
   background: transparent;
   color: var(--color-text-muted);
   font: inherit;
-  font-weight: var(--font-weight-bold);
+  font-weight: var(--font-weight-heavy);
   cursor: pointer;
   transition: transform var(--press-duration) ease-out,
     background-color var(--press-duration) ease-out;

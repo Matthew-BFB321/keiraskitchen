@@ -11,6 +11,7 @@
 
 .gate__message {
   margin: 0;
+  font-family: var(--font-display);
   font-size: var(--font-size-lg);
   color: var(--color-text);
 }
@@ -20,21 +21,7 @@
   color: var(--color-text-muted);
 }
 
+/* .btn .btn--primary give the look */
 .gate__button {
-  min-height: var(--tap-min);
   padding: 0 var(--space-5);
-  border: none;
-  border-radius: var(--radius-md);
-  background: var(--color-primary);
-  color: var(--color-on-primary);
-  font: inherit;
-  font-weight: var(--font-weight-bold);
-  cursor: pointer;
-  transition: transform var(--press-duration) ease-out,
-    background-color var(--press-duration) ease-out;
-}
-
-.gate__button:active {
-  transform: scale(var(--press-scale));
-  background: var(--color-primary-pressed);
 }

@@ -5,7 +5,7 @@ import { findByTitle } from '../lib/duplicates.js'
 import { emptyForm, recipeToForm, saveForm, previewForm } from '../lib/recipeForm.js'
 import { formatAmount } from '../lib/quantities.js'
 import { formatTotalTime } from '../lib/libraryFilters.js'
-import { TAGS, MAX_TAGS } from '../config/tags.js'
+import { TAGS, MAX_TAGS, tagChipClass } from '../config/tags.js'
 import Dialog from '../components/Dialog.jsx'
 import DuplicateDialog from '../components/DuplicateDialog.jsx'
 import RecipePhoto from '../components/RecipePhoto.jsx'
@@ -55,7 +55,7 @@ function Builder({ id }) {
       <main className="builder builder--missing">
         <h1 className="builder__missing-title">Recipe not found</h1>
         <p className="builder__muted">It may have been deleted, or the link is wrong.</p>
-        <Link to={getLastTab()} className="builder__button">
+        <Link to={getLastTab()} className="btn btn--secondary builder__button">
           Back to recipes
         </Link>
       </main>
@@ -138,18 +138,18 @@ function Builder({ id }) {
   return (
     <main className="builder">
       <header className="builder__topbar">
-        <button type="button" className="builder__bar-button" onClick={handleCancel}>
+        <button type="button" className="btn btn--secondary builder__bar-button" onClick={handleCancel}>
           Cancel
         </button>
         <h1 className="builder__title">{isEdit ? 'Edit recipe' : 'New recipe'}</h1>
-        <button type="button" className="builder__bar-button builder__bar-button--primary" onClick={handleSave}>
+        <button type="button" className="btn btn--primary builder__bar-button" onClick={handleSave}>
           Save
         </button>
       </header>
 
       <div className="builder__body">
         {errors.length > 0 && (
-          <section className="builder__summary" role="alert">
+          <section className="card builder__summary" role="alert">
             <p className="builder__summary-title">
               Please fix {errors.length === 1 ? 'this' : `these ${errors.length} things`}:
             </p>
@@ -163,7 +163,7 @@ function Builder({ id }) {
 
         <Field label="Title" errors={errorFor('title')}>
           <input
-            className="builder__input"
+            className="input builder__input"
             value={form.title}
             onChange={(e) => set('title', e.target.value)}
             placeholder="e.g. Bobotie"
@@ -187,7 +187,7 @@ function Builder({ id }) {
 
         <Field label="Description" errors={errorFor('description')}>
           <textarea
-            className="builder__input builder__textarea"
+            className="input builder__input builder__textarea"
             rows={2}
             value={form.description}
             onChange={(e) => set('description', e.target.value)}
@@ -200,7 +200,7 @@ function Builder({ id }) {
           <div className="builder__stepper">
             <button
               type="button"
-              className="builder__round-button"
+              className="icon-btn builder__round-button"
               aria-label="Fewer servings"
               disabled={form.servings <= 1}
               onClick={() => set('servings', Math.max(1, form.servings - 1))}
@@ -210,7 +210,7 @@ function Builder({ id }) {
             <output className="builder__servings-count" aria-live="polite">{form.servings}</output>
             <button
               type="button"
-              className="builder__round-button"
+              className="icon-btn builder__round-button"
               aria-label="More servings"
               onClick={() => set('servings', form.servings + 1)}
             >
@@ -225,7 +225,7 @@ function Builder({ id }) {
         <div className="builder__row">
           <Field label="Prep (min)" errors={errorFor('prepMin')}>
             <input
-              className="builder__input"
+              className="input builder__input"
               inputMode="numeric"
               pattern="[0-9]*"
               value={form.prepMin}
@@ -234,7 +234,7 @@ function Builder({ id }) {
           </Field>
           <Field label="Cook (min)" errors={errorFor('cookMin')}>
             <input
-              className="builder__input"
+              className="input builder__input"
               inputMode="numeric"
               pattern="[0-9]*"
               value={form.cookMin}
@@ -253,7 +253,7 @@ function Builder({ id }) {
                 <button
                   key={tag.id}
                   type="button"
-                  className="builder__chip"
+                  className={`chip ${tagChipClass(tag)} builder__chip`}
                   aria-pressed={selected}
                   aria-disabled={full}
                   onClick={() => toggleTag(tag.id)}
@@ -273,7 +273,7 @@ function Builder({ id }) {
             errors={errorFor('ingredients')}
           >
             <textarea
-              className="builder__input builder__textarea builder__lines"
+              className="input builder__input builder__textarea builder__lines"
               rows={8}
               value={form.ingredientsText}
               onChange={(e) => set('ingredientsText', e.target.value)}
@@ -281,7 +281,7 @@ function Builder({ id }) {
             />
           </Field>
           {preview.ingredients.length > 0 && (
-            <div className="builder__preview" aria-label="Ingredients as read">
+            <div className="card builder__preview" aria-label="Ingredients as read">
               <p className="builder__preview-title">Read as</p>
               <ul className="builder__preview-list">
                 {preview.ingredients.map((entry) =>
@@ -314,7 +314,7 @@ function Builder({ id }) {
             errors={errorFor('steps')}
           >
             <textarea
-              className="builder__input builder__textarea builder__lines"
+              className="input builder__input builder__textarea builder__lines"
               rows={8}
               value={form.stepsText}
               onChange={(e) => set('stepsText', e.target.value)}
@@ -322,7 +322,7 @@ function Builder({ id }) {
             />
           </Field>
           {preview.steps.length > 0 && (
-            <div className="builder__preview" aria-label="Steps as read">
+            <div className="card builder__preview" aria-label="Steps as read">
               <p className="builder__preview-title">Read as</p>
               <ol className="builder__preview-list">
                 {preview.steps.map((step, index) => (
@@ -344,7 +344,7 @@ function Builder({ id }) {
 
         <Field label="Notes" errors={errorFor('notes')}>
           <textarea
-            className="builder__input builder__textarea"
+            className="input builder__input builder__textarea"
             rows={3}
             value={form.notes}
             onChange={(e) => set('notes', e.target.value)}
@@ -353,7 +353,7 @@ function Builder({ id }) {
 
         <Field label="Source" errors={errorFor('source')}>
           <input
-            className="builder__input"
+            className="input builder__input"
             value={form.source}
             onChange={(e) => set('source', e.target.value)}
             inputMode="url"
@@ -362,7 +362,7 @@ function Builder({ id }) {
         </Field>
 
         {isEdit && (
-          <button type="button" className="builder__delete" onClick={() => setConfirm('delete')}>
+          <button type="button" className="btn btn--danger builder__delete" onClick={() => setConfirm('delete')}>
             Delete recipe
           </button>
         )}

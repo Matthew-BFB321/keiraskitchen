@@ -47,7 +47,7 @@ export default function Inspire() {
       <header className="inspire__header">
         <h1 className="inspire__title">Keira's Kitchen</h1>
         {recipes.length > 1 && (
-          <button type="button" className="inspire__shuffle" onClick={handleShuffle}>
+          <button type="button" className="btn btn--secondary inspire__shuffle" onClick={handleShuffle}>
             Shuffle
           </button>
         )}

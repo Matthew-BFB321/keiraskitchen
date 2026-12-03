@@ -1,33 +1,37 @@
 .add-options {
   display: flex;
   flex-direction: column;
-  gap: var(--space-2);
+  gap: var(--space-3);
   width: 100%;
 }
 
+/* A raised card per option */
 .add-options__option {
   display: flex;
   flex-direction: column;
   justify-content: center;
   min-height: var(--tap-min);
   padding: var(--space-3) var(--space-4);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
+  border: var(--border-thick) solid var(--color-outline);
+  border-radius: var(--radius-card);
   background: var(--color-surface);
   color: var(--color-text);
   text-align: left;
   text-decoration: none;
+  box-shadow: var(--shadow-raised-sm);
   transition: transform var(--press-duration) ease-out,
+    box-shadow var(--press-duration) ease-out,
     background-color var(--press-duration) ease-out;
 }
 
 .add-options__option:active {
-  transform: scale(var(--press-scale));
+  transform: translateY(var(--press-offset));
+  box-shadow: var(--shadow-pressed);
   background: var(--color-surface-pressed);
 }
 
 .add-options__label {
-  font-weight: var(--font-weight-bold);
+  font-weight: var(--font-weight-heavy);
 }
 
 .add-options__hint {

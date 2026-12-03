@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Where your drawings go</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&amp;family=Nunito:wght@400;600;700;800&amp;family=Caveat:wght@600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#B8553A}a:hover{color:#87391F}
+</style>
+</helmet>
+<div style="width: 1240px; height: 820px; box-sizing: border-box; padding: 40px 48px; background: #FFFBF5; color: #3B2A20; font-family: 'Nunito', sans-serif; display: flex; flex-direction: column; gap: 22px">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<h1 style="margin: 0; font-family: 'Young Serif', serif; font-size: 36px; font-weight: 400">Where your drawings go</h1>
+<span style="font-size: 16px; color: #75604F">Every dashed box on the screens above is a spot for one of your PowerPoint drawings. Sizes are the export size: 3× what shows on screen, so they stay sharp on her iPhone.</span>
+</div>
+<div style="display: flex; gap: 40px; align-items: flex-start">
+<div style="flex: 1.35; min-width: 0">
+<table style="width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.35">
+<thead><tr style="text-align: left; font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: #75604F"><th style="padding: 0 10px 8px">Drawing</th><th style="padding: 0 10px 8px">Where</th><th style="padding: 0 10px 8px">Export px</th><th style="padding: 0 10px 8px">Notes</th></tr></thead>
+<tbody><tr><td style="padding: 9px 10px; border-bottom: 1px solid #E8DACA; font-weight: 800">Wordmark “Keira's Kitchen”</td><td style="padding: 9px 10px; border-bottom: 1px solid #E8DACA">Inspire header, splash</td><td style="padding: 9px 10px; border-bottom: 1px solid #E8DACA; white-space: nowrap; font-weight: 700">720 × 180</td><td style="padding: 9px 10px; border-bottom: 1px solid #E8DACA; color: #75604F">Wide and short; transparent background</td></tr><tr><td style="padding: 9px 10px; border-bottom: 1px solid #E8DACA; font-weight: 800">App icon</td><td style="padding: 9px 10px; border-bottom: 1px solid #E8DACA">Her home screen</td><td style="padding: 9px 10px; border-bottom: 1px solid #E8DACA; white-space: nowrap; font-weight: 700">1024 × 1024</td><td style="padding: 9px 10px; border-bottom: 1px solid #E8DACA; color: #75604F">Fill the whole square with colour, no rounded corners; keep the drawing inside the middle 80%</td></tr><tr><td style="padding: 9px 10px; border-bottom: 1px solid #E8DACA; font-weight: 800">Splash picture</td><td style="padding: 9px 10px; border-bottom: 1px solid #E8DACA">Opening screen</td><td style="padding: 9px 10px; border-bottom: 1px solid #E8DACA; white-space: nowrap; font-weight: 700">780 × 780</td><td style="padding: 9px 10px; border-bottom: 1px solid #E8DACA; color: #75604F">Transparent background</td></tr><tr><td style="padding: 9px 10px; border-bottom: 1px solid #E8DACA; font-weight: 800">Finished cooking</td><td style="padding: 9px 10px; border-bottom: 1px solid #E8DACA">End of cook mode</td><td style="padding: 9px 10px; border-bottom: 1px solid #E8DACA; white-space: nowrap; font-weight: 700">900 × 720</td><td style="padding: 9px 10px; border-bottom: 1px solid #E8DACA; color: #75604F">Transparent background</td></tr><tr><td style="padding: 9px 10px; border-bottom: 1px solid #E8DACA; font-weight: 800">Empty states (2): no matches, no favourites yet</td><td style="padding: 9px 10px; border-bottom: 1px solid #E8DACA">Recipes screen</td><td style="padding: 9px 10px; border-bottom: 1px solid #E8DACA; white-space: nowrap; font-weight: 700">600 × 450 each</td><td style="padding: 9px 10px; border-bottom: 1px solid #E8DACA; color: #75604F">Transparent background</td></tr><tr><td style="padding: 9px 10px; border-bottom: 1px solid #E8DACA; font-weight: 800">Doodles (4–6): pot, whisk, heart, timer…</td><td style="padding: 9px 10px; border-bottom: 1px solid #E8DACA">Headings and buttons</td><td style="padding: 9px 10px; border-bottom: 1px solid #E8DACA; white-space: nowrap; font-weight: 700">192 × 192 each</td><td style="padding: 9px 10px; border-bottom: 1px solid #E8DACA; color: #75604F">Thick lines so they read at small size</td></tr></tbody></table>
+</div>
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 18px; font-size: 14px; line-height: 1.45">
+<div><h2 style="margin: 0 0 6px; font-family: 'Young Serif', serif; font-size: 20px; font-weight: 400">Exporting from PowerPoint</h2>
+<ol style="margin: 0; padding-left: 20px">
+<li>Draw each piece on its own slide, filling most of the slide.</li>
+<li>Select every part, right-click, Group.</li>
+<li>Right-click the group, Save as Picture, choose <b>SVG</b>. It scales to any size and keeps the background transparent. No SVG option? Choose PNG and draw it bigger.</li>
+<li>Save into <b>C:\dev\keiraskitchen\design\drawings\</b> with plain names: wordmark.svg, icon.svg, splash.svg, finished.svg, empty-search.svg, doodle-pot.svg</li>
+<li>Claude Code resizes, compresses and places them.</li>
+</ol></div>
+<div><h2 style="margin: 0 0 6px; font-family: 'Young Serif', serif; font-size: 20px; font-weight: 400">Style rules, so they match</h2>
+<ul style="margin: 0; padding-left: 20px">
+<li>Outlines in dark brown, not black; the same line thickness everywhere.</li>
+<li>Flat fills from the palette below; no gradients, shadows or 3D effects.</li>
+<li>Wobbly hand-drawn lines are a feature, not a flaw.</li>
+<li>Crop tight: no empty margin around the drawing.</li>
+</ul></div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+<div style="display: flex; align-items: center; gap: 8px"><span style="width: 28px; height: 28px; border-radius: 8px; border: 1.5px solid #3B2A20; background: #3B2A20"></span><span style="font-size: 13px"><b>Ink</b> #3B2A20</span></div><div style="display: flex; align-items: center; gap: 8px"><span style="width: 28px; height: 28px; border-radius: 8px; border: 1.5px solid #3B2A20; background: #B8553A"></span><span style="font-size: 13px"><b>Terracotta</b> #B8553A</span></div><div style="display: flex; align-items: center; gap: 8px"><span style="width: 28px; height: 28px; border-radius: 8px; border: 1.5px solid #3B2A20; background: #F3D6CC"></span><span style="font-size: 13px"><b>Blush</b> #F3D6CC</span></div><div style="display: flex; align-items: center; gap: 8px"><span style="width: 28px; height: 28px; border-radius: 8px; border: 1.5px solid #3B2A20; background: #F4E3B5"></span><span style="font-size: 13px"><b>Butter</b> #F4E3B5</span></div><div style="display: flex; align-items: center; gap: 8px"><span style="width: 28px; height: 28px; border-radius: 8px; border: 1.5px solid #3B2A20; background: #DCE5D0"></span><span style="font-size: 13px"><b>Sage</b> #DCE5D0</span></div><div style="display: flex; align-items: center; gap: 8px"><span style="width: 28px; height: 28px; border-radius: 8px; border: 1.5px solid #3B2A20; background: #F7EFE4"></span><span style="font-size: 13px"><b>Linen</b> #F7EFE4</span></div>
+</div>
+</div></div></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1240,"height":820}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

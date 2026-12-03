@@ -29,7 +29,7 @@ function RecipeScreen({ id }) {
       <main className="recipe recipe--missing">
         <h1 className="recipe__title">Recipe not found</h1>
         <p className="recipe__muted">It may have been deleted, or the link is wrong.</p>
-        <Link to={getLastTab()} className="recipe__button">
+        <Link to={getLastTab()} className="btn btn--secondary recipe__button">
           Back to recipes
         </Link>
       </main>
@@ -53,20 +53,20 @@ function RecipeScreen({ id }) {
   return (
     <main className="recipe">
       <nav className="recipe__topbar">
-        <Link to={getLastTab()} className="recipe__icon-button" aria-label="Back">
+        <Link to={getLastTab()} className="icon-btn" aria-label="Back">
           <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
             <path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
         </Link>
         <span className="recipe__spacer" />
         <HeartButton recipe={recipe} />
-        <Link to={`/builder/${recipe.id}`} className="recipe__text-button">
+        <Link to={`/builder/${recipe.id}`} className="btn btn--secondary recipe__text-button">
           Edit
         </Link>
       </nav>
 
       {cooking.timers.length > 0 && (
-        <Link to={`/recipe/${recipe.id}/cook?servings=${cooking.servings ?? servings}`} className="recipe__cooking-pill">
+        <Link to={`/recipe/${recipe.id}/cook?servings=${cooking.servings ?? servings}`} className="btn btn--primary recipe__cooking-pill">
           {cooking.timers.length} {cooking.timers.length === 1 ? 'timer' : 'timers'} running · Back to cooking
         </Link>
       )}
@@ -84,7 +84,7 @@ function RecipeScreen({ id }) {
       />
 
       {videoUrl && (
-        <a className="recipe__video" href={videoUrl} target="_blank" rel="noopener noreferrer">
+        <a className="btn btn--secondary recipe__video" href={videoUrl} target="_blank" rel="noopener noreferrer">
           <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
             <path d="M8 5.5v13l10.5-6.5z" fill="currentColor" />
           </svg>
@@ -93,12 +93,12 @@ function RecipeScreen({ id }) {
       )}
 
       <div className="recipe__servings-block">
-        <section className="recipe__servings">
+        <section className="card recipe__servings">
           <h2 className="recipe__servings-label">Servings</h2>
           <div className="recipe__stepper">
             <button
               type="button"
-              className="recipe__icon-button recipe__icon-button--outlined"
+              className="icon-btn recipe__stepper-button"
               aria-label="Fewer servings"
               disabled={servings <= 1}
               onClick={() => setServings((s) => Math.max(1, s - 1))}
@@ -108,7 +108,7 @@ function RecipeScreen({ id }) {
             <output className="recipe__servings-count" aria-live="polite">{servings}</output>
             <button
               type="button"
-              className="recipe__icon-button recipe__icon-button--outlined"
+              className="icon-btn recipe__stepper-button"
               aria-label="More servings"
               onClick={() => setServings((s) => s + 1)}
             >
@@ -140,7 +140,7 @@ function RecipeScreen({ id }) {
       />
 
       <div className="recipe__cook-bar">
-        <Link to={`/recipe/${recipe.id}/cook?servings=${servings}`} className="recipe__button recipe__button--primary">
+        <Link to={`/recipe/${recipe.id}/cook?servings=${servings}`} className="btn btn--primary recipe__button">
           Start cooking
         </Link>
       </div>

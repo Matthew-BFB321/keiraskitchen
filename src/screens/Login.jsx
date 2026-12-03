@@ -36,7 +36,7 @@ export default function Login() {
         <label className="login__field">
           <span className="login__label">Email</span>
           <input
-            className="login__input"
+            className="input login__input"
             type="email"
             autoComplete="username"
             inputMode="email"
@@ -49,7 +49,7 @@ export default function Login() {
         <label className="login__field">
           <span className="login__label">Password</span>
           <input
-            className="login__input"
+            className="input login__input"
             type="password"
             autoComplete="current-password"
             required
@@ -62,7 +62,7 @@ export default function Login() {
             {error}
           </p>
         )}
-        <button type="submit" className="login__button" disabled={busy || !supabase}>
+        <button type="submit" className="btn btn--primary login__button" disabled={busy || !supabase}>
           {busy ? 'Logging in…' : 'Log in'}
         </button>
       </form>

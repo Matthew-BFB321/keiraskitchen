@@ -14,28 +14,12 @@
 
 .import__title {
   margin: 0;
-  font-family: var(--font-heading);
+  font-family: var(--font-display);
   font-size: var(--font-size-lg);
-  font-weight: var(--font-weight-bold);
+  font-weight: var(--font-weight-display);
 }
 
-.import__icon-button {
-  flex: none;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: var(--tap-min);
-  height: var(--tap-min);
-  border-radius: var(--radius-lg);
-  color: var(--color-text);
-  transition: transform var(--press-duration) ease-out,
-    background-color var(--press-duration) ease-out;
-}
-
-.import__icon-button:active {
-  transform: scale(var(--press-scale));
-  background: var(--color-surface-pressed);
-}
+/* Back: .icon-btn */
 
 .import__help,
 .import__muted {
@@ -48,49 +32,16 @@
   font-weight: var(--font-weight-bold);
 }
 
+/* .input gives the look */
 .import__input {
-  width: 100%;
   padding: var(--space-3);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
-  background: var(--color-surface);
-  color: var(--color-text);
-  font-family: var(--font-body);
-  font-size: var(--font-size-md); /* 16px stops iPhones zooming in */
   resize: vertical;
 }
 
+/* .btn gives the look; full width here */
 .import__button {
-  display: flex;
-  align-items: center;
-  justify-content: center;
   width: 100%;
-  min-height: var(--tap-min);
   padding: var(--space-2) var(--space-4);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
-  background: var(--color-surface);
-  color: var(--color-text);
-  font: inherit;
-  font-weight: var(--font-weight-bold);
-  cursor: pointer;
-  transition: transform var(--press-duration) ease-out,
-    background-color var(--press-duration) ease-out;
-}
-
-.import__button:active {
-  transform: scale(var(--press-scale));
-  background: var(--color-surface-pressed);
-}
-
-.import__button--primary {
-  border-color: var(--color-primary);
-  background: var(--color-primary);
-  color: var(--color-on-primary);
-}
-
-.import__button--primary:active {
-  background: var(--color-primary-pressed);
 }
 
 .import__button--large {
@@ -104,15 +55,14 @@
   flex-direction: column;
   gap: var(--space-3);
   padding: var(--space-4);
-  border: 2px solid var(--color-text);
-  border-radius: var(--radius-md);
-  background: var(--color-surface);
+  border-width: var(--border-thick);
 }
 
 .import__problems-title {
   margin: 0;
+  font-family: var(--font-display);
   font-size: var(--font-size-lg);
-  font-weight: var(--font-weight-bold);
+  font-weight: var(--font-weight-display);
 }
 
 .import__list {
@@ -121,19 +71,17 @@
 }
 
 /* "Tidied up N things" */
-.import__fixes {
-  border-radius: var(--radius-md);
-  background: var(--color-surface);
-}
+/* .card gives the look */
 
 .import__fixes-summary {
   display: flex;
   align-items: center;
   min-height: var(--tap-min);
   padding: 0 var(--space-4);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-card);
   color: var(--color-text-muted);
   font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-bold);
   cursor: pointer;
   transition: transform var(--press-duration) ease-out,
     background-color var(--press-duration) ease-out;

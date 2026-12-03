@@ -17,8 +17,8 @@ export default defineConfig({
         display: 'standalone',
         orientation: 'portrait',
         // Keep in sync with --color-bg in src/theme.css
-        background_color: '#f2f2f2',
-        theme_color: '#f2f2f2',
+        background_color: '#F7EFE4',
+        theme_color: '#F7EFE4',
         icons: [
           { src: 'pwa-192x192.png', sizes: '192x192', type: 'image/png' },
           { src: 'pwa-512x512.png', sizes: '512x512', type: 'image/png' },
@@ -27,6 +27,8 @@ export default defineConfig({
       },
       workbox: {
         navigateFallback: '/index.html',
+        // Fonts are self-hosted: precache them so the app looks right offline
+        globPatterns: ['**/*.{js,css,html,woff2}'],
       },
     }),
   ],

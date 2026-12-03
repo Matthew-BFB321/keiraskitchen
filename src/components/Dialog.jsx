@@ -4,7 +4,8 @@ import './Dialog.css'
 /**
  * Shared confirmation dialog. Use instead of window.alert()/confirm().
  *
- * destructive: red confirm button. Only for actions that lose data, and the
+ * destructive: red-text confirm button (outlined, never a terracotta or red
+ * fill). Only for actions that lose data, and the
  * message must name exactly what is lost, e.g.
  *   title="Delete Lemon Drizzle Cake?"
  *   message="The recipe, its 9 ingredients, 6 steps and your notes will be deleted."
@@ -54,14 +55,14 @@ export default function Dialog({
   }
 
   const cancelButton = cancelLabel && (
-    <button type="button" className="dialog__button" onClick={onCancel}>
+    <button type="button" className="btn btn--secondary dialog__button" onClick={onCancel}>
       {cancelLabel}
     </button>
   )
   const confirmButton = (
     <button
       type="button"
-      className={'dialog__button ' + (destructive ? 'dialog__button--destructive' : 'dialog__button--primary')}
+      className={'btn dialog__button ' + (destructive ? 'btn--danger' : 'btn--primary')}
       onClick={onConfirm}
       autoFocus={!destructive}
     >
@@ -78,13 +79,13 @@ export default function Dialog({
       onCancel={handleCancel}
       onClick={handleClick}
     >
-      <div className="dialog__panel">
+      <div className="card dialog__panel">
         <h2 id={titleId} className="dialog__title">{title}</h2>
         {message && <p id={messageId} className="dialog__message">{message}</p>}
         <div className={'dialog__actions' + (secondaryLabel ? ' dialog__actions--stacked' : '')}>
           {secondaryLabel ? (
             <>
-              <button type="button" className="dialog__button" onClick={onSecondary}>
+              <button type="button" className="btn btn--secondary dialog__button" onClick={onSecondary}>
                 {secondaryLabel}
               </button>
               {confirmButton}

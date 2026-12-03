@@ -1,0 +1,74 @@
+{
+  "artboards": [
+    {
+      "file": "Main.dc.html",
+      "x": 470,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Inspire (home)"
+    },
+    {
+      "file": "Splash.dc.html",
+      "x": 0,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Splash"
+    },
+    {
+      "file": "Recipes.dc.html",
+      "x": 940,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Recipes"
+    },
+    {
+      "file": "Recipe.dc.html",
+      "x": 1410,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Recipe"
+    },
+    {
+      "file": "Cook.dc.html",
+      "x": 1880,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Cook mode"
+    },
+    {
+      "file": "Finished.dc.html",
+      "x": 2350,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Finished cooking"
+    },
+    {
+      "file": "Guide.dc.html",
+      "x": 0,
+      "y": 964,
+      "w": 1240,
+      "h": 820,
+      "title": "Where your drawings go"
+    }
+  ],
+  "annotations": [
+    {
+      "id": "t",
+      "x": 0,
+      "y": -260,
+      "w": 240,
+      "maxW": 2740,
+      "text": "Keira's Kitchen: Homey style",
+      "kind": "title1"
+    }
+  ],
+  "launch": {
+    "view": "canvas"
+  }
+}

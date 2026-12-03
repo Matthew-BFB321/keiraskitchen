@@ -10,17 +10,19 @@
   pointer-events: none;
 }
 
+/* An ink card with linen text, so it stands out on every screen */
 .toast {
   pointer-events: auto;
-  max-width: 400px;
+  max-width: var(--panel-max-width);
   min-height: var(--tap-min);
   padding: var(--space-3) var(--space-4);
-  border: none;
+  border: var(--border-thick) solid var(--color-outline);
   border-radius: var(--radius-md);
-  background: var(--color-primary);
-  color: var(--color-on-primary);
+  background: var(--color-ink);
+  color: var(--color-linen);
   box-shadow: var(--shadow-sheet);
   font: inherit;
+  font-weight: var(--font-weight-bold);
   text-align: left;
   cursor: pointer;
   transition: transform var(--press-duration) ease-out,
@@ -29,5 +31,4 @@
 
 .toast:active {
   transform: scale(var(--press-scale));
-  background: var(--color-primary-pressed);
 }

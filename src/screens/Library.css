@@ -14,35 +14,58 @@
 
 .library__title {
   margin: 0;
-  font-family: var(--font-heading);
-  font-size: var(--font-size-xl);
-  font-weight: var(--font-weight-bold);
+  font-family: var(--font-display);
+  font-size: var(--font-size-title);
+  font-weight: var(--font-weight-display);
+  line-height: var(--line-height-tight);
 }
 
+/* .input gives the border and fill; the magnifier sits inside it */
 .library__search {
-  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-text-muted);
+  cursor: text;
+}
+
+.library__search:focus-within {
+  outline: var(--border-thick) solid var(--color-primary);
+  outline-offset: var(--border-thick);
+}
+
+.library__search-icon {
+  flex: none;
+}
+
+.library__search-input {
+  flex: 1;
+  min-width: 0;
   min-height: var(--tap-min);
-  padding: var(--space-2) var(--space-3);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
-  background: var(--color-surface);
+  padding: 0;
+  border: none;
+  outline: none;
+  background: transparent;
   color: var(--color-text);
   font-family: var(--font-body);
   font-size: var(--font-size-md); /* 16px+ stops iOS zooming on focus */
+}
+
+.library__search-input::placeholder {
+  color: var(--color-text-muted);
 }
 
 /* "15 recipes" / "4 of 15 recipes" under the search and chips */
 .library__count {
   margin: 0;
   font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-bold);
   color: var(--color-text-muted);
 }
 
+/* "Favourites" / "All recipes": handwritten (.hand) */
 .library__section-title {
   margin: var(--space-2) 0;
-  font-size: var(--font-size-md);
-  font-weight: var(--font-weight-bold);
-  color: var(--color-text-muted);
 }
 
 .library__list {
@@ -68,23 +91,9 @@
   color: var(--color-text-muted);
 }
 
+/* .btn .btn--secondary give the look */
 .library__clear {
-  min-height: var(--tap-min);
   padding: 0 var(--space-5);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
-  background: var(--color-surface);
-  color: var(--color-text);
-  font: inherit;
-  font-weight: var(--font-weight-bold);
-  cursor: pointer;
-  transition: transform var(--press-duration) ease-out,
-    background-color var(--press-duration) ease-out;
-}
-
-.library__clear:active {
-  transform: scale(var(--press-scale));
-  background: var(--color-surface-pressed);
 }
 
 /* Backup and Log out: small, out of the way at the very bottom */
@@ -99,11 +108,12 @@
   min-height: var(--tap-min);
   padding: 0 var(--space-4);
   border: none;
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-lg);
   background: transparent;
   color: var(--color-text-muted);
   font: inherit;
   font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-bold);
   cursor: pointer;
   transition: transform var(--press-duration) ease-out,
     background-color var(--press-duration) ease-out;

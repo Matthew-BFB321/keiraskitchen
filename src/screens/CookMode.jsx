@@ -77,7 +77,7 @@ export default function CookMode() {
       <main className="cook cook--missing">
         <h1 className="cook__missing-title">Recipe not found</h1>
         <p className="cook__muted">It may have been deleted, or the link is wrong.</p>
-        <Link to={getLastTab()} className="cook__button">
+        <Link to={getLastTab()} className="btn btn--secondary cook__button">
           Back to recipes
         </Link>
       </main>
@@ -113,13 +113,13 @@ export default function CookMode() {
     <main className="cook">
       <div className="cook__header">
         <nav className="cook__topbar">
-          <Link to={`/recipe/${recipe.id}`} className="cook__bar-button">
+          <Link to={`/recipe/${recipe.id}`} className="btn btn--secondary cook__bar-button">
             Exit
           </Link>
           <p className="cook__progress" aria-live="polite">
             {doneCount} of {steps.length} done
           </p>
-          <button type="button" className="cook__bar-button" onClick={() => setIngredientsOpen(true)}>
+          <button type="button" className="btn btn--secondary cook__bar-button" onClick={() => setIngredientsOpen(true)}>
             Ingredients
           </button>
         </nav>
@@ -144,7 +144,7 @@ export default function CookMode() {
                   {!finished && (
                     <button
                       type="button"
-                      className="cook__icon-button"
+                      className="icon-btn icon-btn--cook cook__icon-button"
                       aria-label={paused ? `Resume step ${step?.position} timer` : `Pause step ${step?.position} timer`}
                       onClick={() => (paused ? resumeTimer(timer.id) : pauseTimer(timer.id))}
                     >
@@ -153,7 +153,7 @@ export default function CookMode() {
                   )}
                   <button
                     type="button"
-                    className="cook__icon-button"
+                    className="icon-btn icon-btn--cook cook__icon-button"
                     aria-label={`Cancel step ${step?.position} timer`}
                     onClick={() => cancelTimer(timer.id)}
                   >
@@ -193,7 +193,7 @@ export default function CookMode() {
                 {done && <TickIcon />}
               </button>
               <div className="cook__step-body">
-                <p className="cook__step-number">Step {step.position}</p>
+                <p className="hand cook__step-number">Step {step.position}</p>
                 <p className="cook__step-text">{step.text}</p>
                 {stepMatches.get(step.id)?.length > 0 && (
                   <ul className="cook__chips" aria-label="Ingredients for this step">
@@ -207,7 +207,7 @@ export default function CookMode() {
                 {step.timerSeconds != null && !hasTimer && (
                   <button
                     type="button"
-                    className="cook__start-timer"
+                    className="btn btn--secondary cook__start-timer"
                     onClick={(e) => {
                       e.stopPropagation()
                       handleStartTimer(step)
@@ -226,12 +226,12 @@ export default function CookMode() {
         {allDone ? (
           <div className="cook__finished">
             <p className="cook__finished-text">All done. Enjoy!</p>
-            <Link to={`/recipe/${recipe.id}`} className="cook__button cook__button--primary">
+            <Link to={`/recipe/${recipe.id}`} className="btn btn--primary cook__button">
               Back to recipe
             </Link>
           </div>
         ) : (
-          <button type="button" className="cook__button cook__button--primary" onClick={handleDoneNext}>
+          <button type="button" className="btn btn--primary cook__button" onClick={handleDoneNext}>
             Done, next
           </button>
         )}
@@ -255,7 +255,7 @@ export default function CookMode() {
         <p className="cook__muted">For {servings} {servings === 1 ? 'serving' : 'servings'}</p>
         {groupIngredients(recipe.ingredients).map(({ group, items }) => (
           <div key={group ?? '_ungrouped'}>
-            {group && <h3 className="cook__group">{group}</h3>}
+            {group && <h3 className="hand cook__group">{group}</h3>}
             <ul className="cook__ingredients">
               {items.map((ing) => {
                 const got = progress.gotIngredientIds.includes(ing.id)

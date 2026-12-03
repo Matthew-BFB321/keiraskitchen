@@ -61,7 +61,7 @@ export default function Library() {
   return (
     <main className="library">
       <header className="library__header">
-        <h1 className="library__title">Keira's Kitchen</h1>
+        <h1 className="library__title">Recipes</h1>
         <AddRecipeButton />
       </header>
 
@@ -72,14 +72,20 @@ export default function Library() {
         </section>
       ) : (
         <>
-          <input
-            type="search"
-            className="library__search"
-            placeholder="Search recipes or ingredients"
-            aria-label="Search recipes or ingredients"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-          />
+          <label className="input library__search">
+            <svg className="library__search-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" strokeWidth="2.2" />
+              <path d="M20 20l-3.5-3.5" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
+            </svg>
+            <input
+              type="search"
+              className="library__search-input"
+              placeholder="Search recipes or ingredients"
+              aria-label="Search recipes or ingredients"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+            />
+          </label>
 
           <TagChips tags={tags} selected={activeTag} onSelect={setTag} />
 
@@ -94,7 +100,7 @@ export default function Library() {
                 {query.trim() && <> “{query.trim()}”</>}
                 {activeTag && <> in {findTag(activeTag)?.label}</>}.
               </p>
-              <button type="button" className="library__clear" onClick={clearSearch}>
+              <button type="button" className="btn btn--secondary library__clear" onClick={clearSearch}>
                 Clear search
               </button>
             </section>
@@ -129,7 +135,7 @@ export default function Library() {
 function RecipeSection({ title, recipes }) {
   return (
     <section className="library__section">
-      <h2 className="library__section-title">{title}</h2>
+      <h2 className="hand library__section-title">{title}</h2>
       <ul className="library__list">
         {recipes.map((r) => (
           <li key={r.id}>

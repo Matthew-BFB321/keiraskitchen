@@ -18,7 +18,9 @@
 
 .cook__missing-title {
   margin: 0;
+  font-family: var(--font-display);
   font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-display);
 }
 
 .cook__muted {
@@ -32,7 +34,7 @@
   top: 0;
   z-index: 1;
   background: var(--color-bg);
-  box-shadow: 0 1px 0 var(--color-border);
+  box-shadow: var(--shadow-bar);
 }
 
 .cook__topbar {
@@ -40,69 +42,47 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--space-2);
-  padding: var(--space-1) var(--space-2);
+  padding: var(--space-2) var(--space-3);
 }
 
 .cook__progress {
   margin: 0;
-  font-weight: var(--font-weight-bold);
+  font-family: var(--font-display);
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-display);
+  font-variant-numeric: lining-nums;
   white-space: nowrap;
 }
 
-.cook__bar-button,
-.cook__icon-button {
-  flex: none;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-width: var(--tap-min-cook);
+/* Exit / Ingredients: .btn .btn--secondary pills at cook size */
+.cook__bar-button {
   min-height: var(--tap-min-cook);
-  padding: 0 var(--space-3);
-  border: none;
-  border-radius: var(--radius-md);
-  background: transparent;
-  color: var(--color-text);
-  font: inherit;
-  font-weight: var(--font-weight-bold);
-  text-decoration: none;
-  cursor: pointer;
-  transition: transform var(--press-duration) ease-out,
-    background-color var(--press-duration) ease-out;
-}
-
-.cook__icon-button {
-  padding: 0;
-}
-
-.cook__bar-button:active,
-.cook__icon-button:active {
-  transform: scale(var(--press-scale));
-  background: var(--color-surface-pressed);
+  padding: 0 var(--space-4);
+  border-radius: var(--radius-pill);
 }
 
 /* Timer bar */
 .cook__timers {
   display: flex;
   flex-direction: column;
-  gap: var(--space-1);
+  gap: var(--space-2);
   margin: 0;
-  padding: 0 var(--space-2) var(--space-2);
+  padding: 0 var(--space-3) var(--space-3);
   list-style: none;
 }
 
 .cook__timer {
   display: flex;
   align-items: center;
-  border-radius: var(--radius-md);
+  gap: var(--space-2);
+  padding-right: var(--space-2);
+  border: var(--border-thick) solid var(--color-outline);
+  border-radius: var(--radius-card);
   background: var(--color-surface);
 }
 
 .cook__timer--done {
   background: var(--color-primary);
-  color: var(--color-on-primary);
-}
-
-.cook__timer--done .cook__icon-button {
   color: var(--color-on-primary);
 }
 
@@ -115,7 +95,7 @@
   min-height: var(--tap-min-cook);
   padding: 0 var(--space-3);
   border: none;
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-card);
   background: transparent;
   color: inherit;
   font: inherit;
@@ -137,19 +117,24 @@
   text-overflow: ellipsis;
   white-space: nowrap;
   font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-bold);
 }
 
 .cook__timer-time {
   flex: none;
-  font-size: var(--font-size-xl);
-  font-weight: var(--font-weight-bold);
-  font-variant-numeric: tabular-nums;
+  font-family: var(--font-display);
+  font-size: var(--font-size-countdown);
+  font-weight: var(--font-weight-display);
+  font-variant-numeric: lining-nums tabular-nums;
 }
 
 .cook__timer-paused {
+  font-family: var(--font-body);
   font-size: var(--font-size-sm);
-  font-weight: var(--font-weight-normal);
+  font-weight: var(--font-weight-bold);
 }
+
+/* Pause / cancel: .icon-btn .icon-btn--cook */
 
 /* Steps */
 .cook__steps {
@@ -166,8 +151,8 @@
   align-items: flex-start;
   gap: var(--space-3);
   padding: var(--space-3);
-  border: 3px solid transparent;
-  border-radius: var(--radius-md);
+  border: var(--border-thick) solid var(--color-border);
+  border-radius: var(--radius-card);
   background: var(--color-surface);
   cursor: pointer;
   transition: transform var(--press-duration) ease-out,
@@ -183,9 +168,10 @@
 }
 
 .cook__step--done {
-  opacity: 0.55;
+  opacity: var(--opacity-done);
 }
 
+/* Round tick: empty circle, filled when done */
 .cook__tick {
   flex: none;
   display: flex;
@@ -194,10 +180,10 @@
   width: var(--tap-min-cook);
   height: var(--tap-min-cook);
   padding: 0;
-  border: 2px solid var(--color-primary);
-  border-radius: var(--radius-md);
+  border: var(--border-thick) solid var(--color-outline);
+  border-radius: 50%;
   background: var(--color-surface);
-  color: var(--color-primary);
+  color: var(--color-text);
   cursor: pointer;
   transition: transform var(--press-duration) ease-out,
     background-color var(--press-duration) ease-out;
@@ -214,8 +200,8 @@
 }
 
 .cook__tick--small {
-  width: 36px;
-  height: 36px;
+  width: var(--tick-size-small);
+  height: var(--tick-size-small);
 }
 
 .cook__step-body {
@@ -226,17 +212,16 @@
   gap: var(--space-2);
 }
 
+/* "Step N": handwritten (.hand) */
 .cook__step-number {
   margin: 0;
-  font-size: var(--font-size-sm);
-  font-weight: var(--font-weight-bold);
-  color: var(--color-text-muted);
 }
 
 .cook__step-text {
   margin: 0;
   font-size: var(--font-size-cook);
-  line-height: 1.45;
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-step);
 }
 
 /* Ingredient amounts the step mentions: information only, not tappable */
@@ -255,27 +240,15 @@
   background: var(--color-step-chip);
   color: var(--color-on-step-chip);
   font-size: var(--font-size-step-chip);
+  font-weight: var(--font-weight-bold);
   line-height: var(--line-height);
 }
 
+/* "Start 5 min": .btn .btn--secondary at cook size */
 .cook__start-timer {
   align-self: flex-start;
   min-height: var(--tap-min-cook);
   padding: 0 var(--space-5);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
-  background: var(--color-chip);
-  color: var(--color-text);
-  font: inherit;
-  font-weight: var(--font-weight-bold);
-  cursor: pointer;
-  transition: transform var(--press-duration) ease-out,
-    background-color var(--press-duration) ease-out;
-}
-
-.cook__start-timer:active {
-  transform: scale(var(--press-scale));
-  background: var(--color-surface-pressed);
 }
 
 /* Bottom bar */
@@ -284,9 +257,9 @@
   left: 0;
   right: 0;
   bottom: 0;
-  padding: var(--space-3) var(--space-4) calc(var(--space-3) + env(safe-area-inset-bottom));
+  padding: var(--space-3) var(--space-4) calc(var(--space-4) + env(safe-area-inset-bottom));
+  border-top: var(--border-thin) solid var(--color-border);
   background: var(--color-bg);
-  box-shadow: var(--shadow-sheet);
 }
 
 .cook__finished {
@@ -298,47 +271,22 @@
 
 .cook__finished-text {
   margin: 0;
+  font-family: var(--font-display);
   font-size: var(--font-size-lg);
-  font-weight: var(--font-weight-bold);
+  font-weight: var(--font-weight-display);
 }
 
+/* Done, next / Back to recipe: .btn .btn--primary, full width */
 .cook__button {
-  display: flex;
-  align-items: center;
-  justify-content: center;
   width: 100%;
   min-height: var(--tap-min-cook);
   padding: var(--space-2) var(--space-5);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
-  background: var(--color-surface);
-  color: var(--color-text);
-  font: inherit;
-  font-weight: var(--font-weight-bold);
-  text-decoration: none;
-  cursor: pointer;
-  transition: transform var(--press-duration) ease-out,
-    background-color var(--press-duration) ease-out;
+  font-size: var(--font-size-lg);
 }
 
 .cook--missing .cook__button {
   width: auto;
-}
-
-.cook__button:active {
-  transform: scale(var(--press-scale));
-  background: var(--color-surface-pressed);
-}
-
-.cook__button--primary {
-  border-color: var(--color-primary);
-  background: var(--color-primary);
-  color: var(--color-on-primary);
-  font-size: var(--font-size-lg);
-}
-
-.cook__button--primary:active {
-  background: var(--color-primary-pressed);
+  font-size: var(--font-size-md);
 }
 
 /* Sheet and Dialog are rendered inside .cook, so these apply */
@@ -352,10 +300,9 @@
   font-size: var(--font-size-lg);
 }
 
+/* Ingredient group names: handwritten (.hand) */
 .cook__group {
   margin: var(--space-3) 0 var(--space-1);
-  font-size: var(--font-size-md);
-  color: var(--color-text-muted);
 }
 
 .cook__ingredients {
@@ -372,7 +319,7 @@
   min-height: var(--tap-min-cook);
   padding: var(--space-1) 0;
   border: none;
-  border-bottom: 1px solid var(--color-border);
+  border-bottom: var(--border-hair) solid var(--color-border);
   background: transparent;
   color: var(--color-text);
   font: inherit;
@@ -388,7 +335,7 @@
 }
 
 .cook__ingredient--got {
-  opacity: 0.55;
+  opacity: var(--opacity-done);
 }
 
 .cook__ingredient--got .cook__tick {

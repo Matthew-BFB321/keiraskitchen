@@ -36,15 +36,15 @@ export default function PhotoControls({ hasPhoto, busy = false, onPick, onRemove
         </span>
       ) : hasPhoto ? (
         <>
-          <button type="button" className="photo-controls__button" onClick={openPicker}>
+          <button type="button" className="btn btn--secondary photo-controls__button" onClick={openPicker}>
             Change photo
           </button>
-          <button type="button" className="photo-controls__button" onClick={onRemove}>
+          <button type="button" className="btn btn--secondary photo-controls__button" onClick={onRemove}>
             Remove photo
           </button>
         </>
       ) : (
-        <button type="button" className="photo-controls__button" onClick={openPicker}>
+        <button type="button" className="btn btn--secondary photo-controls__button" onClick={openPicker}>
           Add photo
         </button>
       )}

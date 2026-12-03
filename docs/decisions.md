@@ -210,3 +210,28 @@ Home Screen", runs full-screen, works offline, and updates by simply deploying.
 - The `recipes` table, its policies and grants are unchanged.
 - On failure the workflow prints the HTTP status, the response body and a
   hint (404 = run 003, 401/403 = key, 5xx = project paused).
+
+## 2026-12-03: "Homey" restyle, stage 1 (theme, fonts, components)
+
+- Palette, fonts, borders, radii and solid "raised" shadows all live in
+  `src/theme.css`. Existing role names (`--color-bg`, `--color-primary`, …)
+  now point at the Homey palette; `--color-bg` #F7EFE4 is also in
+  `index.html` and the manifest.
+- Fonts are self-hosted with @fontsource (latin subset only): Young Serif
+  (titles, recipe title, big numbers, with lining figures), Nunito (all
+  reading text), Caveat (small accents only: section labels, ingredient group
+  names, "Step N"). Workbox precaches the woff2 files so they work offline.
+- Shared controls live in `src/styles/controls.css` (`.btn` primary /
+  secondary / danger, `.icon-btn`, `.chip`, `.card`, `.input`, `.hand`);
+  screens add these classes and keep only layout in their own CSS.
+- Contrast: every text pair is at least 4.5:1. Terracotta text fails on linen
+  (4.2), so handwritten labels use accent dark #87391F (7.0); muted text is
+  never placed on blush (4.3). Checked on every screen with an automated audit.
+- Destructive buttons are outlined with #A3262A text, never a terracotta or
+  red fill.
+- Each tag has a fixed chip colour (butter, blush, sage or surface) in
+  `src/config/tags.js`; selected chips are terracotta.
+- Layout is unchanged except two approved changes: the Recipes title reads
+  "Recipes", and the search field has a magnifier icon.
+- `design/` (mockups and drawings) is committed as source material only; the
+  app never imports or bundles anything from it.

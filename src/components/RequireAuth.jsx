@@ -29,7 +29,7 @@ export default function RequireAuth() {
         <p className="gate__muted">Check your connection.</p>
         <button
           type="button"
-          className="gate__button"
+          className="btn btn--primary gate__button"
           onClick={() => (status === 'in' ? loadRecipes(userId) : refreshAuth())}
         >
           Try again

@@ -27,8 +27,9 @@ export default defineConfig({
       },
       workbox: {
         navigateFallback: '/index.html',
-        // Fonts are self-hosted: precache them so the app looks right offline
-        globPatterns: ['**/*.{js,css,html,woff2}'],
+        // Fonts, wordmark and hero are self-hosted: precache them so the app looks right offline
+        // (favicon.svg is already precached through includeAssets)
+        globPatterns: ['**/*.{js,css,html,woff2}', 'assets/*.svg'],
       },
     }),
   ],

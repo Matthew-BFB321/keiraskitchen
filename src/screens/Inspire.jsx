@@ -9,6 +9,8 @@ import AddRecipeButton from '../components/AddRecipeButton.jsx'
 import AddRecipeOptions from '../components/AddRecipeOptions.jsx'
 import TagChips from '../components/TagChips.jsx'
 import RecipePhoto from '../components/RecipePhoto.jsx'
+import Hero from '../components/Hero.jsx'
+import wordmarkUrl from '../assets/wordmark.svg'
 import './Inspire.css'
 
 /*
@@ -45,10 +47,12 @@ export default function Inspire() {
   return (
     <main className="inspire">
       <header className="inspire__header">
-        <h1 className="inspire__title">Keira's Kitchen</h1>
+        <h1 className="inspire__title">
+          <img className="inspire__wordmark" src={wordmarkUrl} alt="Keira's Kitchen" />
+        </h1>
         {recipes.length > 1 && (
-          <button type="button" className="btn btn--secondary inspire__shuffle" onClick={handleShuffle}>
-            Shuffle
+          <button type="button" className="icon-btn inspire__shuffle" aria-label="Shuffle" onClick={handleShuffle}>
+            <ShuffleIcon />
           </button>
         )}
         <AddRecipeButton />
@@ -56,11 +60,13 @@ export default function Inspire() {
 
       {recipes.length === 0 ? (
         <section className="inspire__empty">
+          <Hero />
           <p className="inspire__empty-text">No recipes yet. Add your first one.</p>
           <AddRecipeOptions />
         </section>
       ) : (
         <>
+          <p className="hand inspire__prompt">What do you feel like tonight?</p>
           <div className="inspire__chips">
             <TagChips tags={tags} selected={activeTag} onSelect={chooseTag} />
           </div>
@@ -90,5 +96,14 @@ function Tile({ recipe }) {
     <Link to={`/recipe/${recipe.id}`} className="inspire__tile inspire__tile--text">
       <span className="inspire__tile-title">{recipe.title}</span>
     </Link>
+  )
+}
+
+// Two crossing arrows
+function ShuffleIcon() {
+  return (
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5" />
+    </svg>
   )
 }

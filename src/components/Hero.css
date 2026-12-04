@@ -1,0 +1,6 @@
+.hero {
+  display: block;
+  width: var(--hero-width);
+  height: auto;
+  margin: 0 auto;
+}

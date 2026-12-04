@@ -78,7 +78,7 @@
   padding-right: var(--space-2);
   border: var(--border-thick) solid var(--color-outline);
   border-radius: var(--radius-card);
-  background: var(--color-surface);
+  background: var(--color-timer); /* blush: ink text only */
 }
 
 .cook__timer--done {
@@ -163,8 +163,10 @@
   background: var(--color-surface-pressed);
 }
 
+/* The step she's on: a raised card */
 .cook__step--current {
   border-color: var(--color-step-current);
+  box-shadow: var(--shadow-raised);
 }
 
 .cook__step--done {
@@ -195,8 +197,8 @@
 }
 
 .cook__tick[aria-checked='true'] {
-  background: var(--color-primary);
-  color: var(--color-on-primary);
+  background: var(--color-tick-done);
+  color: var(--color-on-tick-done);
 }
 
 .cook__tick--small {
@@ -235,8 +237,8 @@
 }
 
 .cook__chip {
-  padding: var(--space-1) var(--space-2);
-  border-radius: var(--radius-sm);
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-pill);
   background: var(--color-step-chip);
   color: var(--color-on-step-chip);
   font-size: var(--font-size-step-chip);
@@ -244,11 +246,13 @@
   line-height: var(--line-height);
 }
 
-/* "Start 5 min": .btn .btn--secondary at cook size */
+/* "Start 5 min": .btn .btn--secondary at cook size, on butter, with a clock */
 .cook__start-timer {
   align-self: flex-start;
+  gap: var(--space-2);
   min-height: var(--tap-min-cook);
   padding: 0 var(--space-5);
+  background: var(--color-start-timer);
 }
 
 /* Bottom bar */
@@ -339,6 +343,18 @@
 }
 
 .cook__ingredient--got .cook__tick {
-  background: var(--color-primary);
-  color: var(--color-on-primary);
+  background: var(--color-tick-done);
+  color: var(--color-on-tick-done);
+}
+
+/* Amount in a fixed bold column, as on the Recipe screen */
+.cook__amount {
+  flex: none;
+  width: var(--amount-col-width);
+  font-weight: var(--font-weight-heavy);
+}
+
+.cook__item {
+  flex: 1;
+  min-width: 0;
 }

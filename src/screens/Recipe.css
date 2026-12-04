@@ -186,9 +186,25 @@
   font-weight: var(--font-weight-display);
 }
 
+/* Ingredients on an index card (.card gives fill, border, radius): ruled
+   rows, and a margin line down the left like a real recipe card */
+.recipe__index-card {
+  position: relative;
+  padding: var(--space-1) var(--space-3) var(--space-1) var(--card-margin-inset);
+}
+
+.recipe__index-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(var(--card-margin-inset) - var(--space-2));
+  border-left: var(--border-thick) solid var(--color-card-margin);
+}
+
 /* Ingredient group names: handwritten (.hand) */
 .recipe__group {
-  margin: var(--space-3) 0 var(--space-1);
+  margin: var(--space-3) 0 0;
 }
 
 .recipe__ingredients {
@@ -197,9 +213,32 @@
   list-style: none;
 }
 
+/* Amount in a fixed bold column; item and note beside it */
 .recipe__ingredient {
+  display: grid;
+  grid-template-columns: var(--amount-col-width) 1fr;
+  align-items: baseline;
+  column-gap: var(--space-2);
   padding: var(--space-2) 0;
-  border-bottom: var(--border-hair) solid var(--color-border);
+  border-bottom: var(--border-hair) solid var(--color-card-rule);
+}
+
+.recipe__index-card > :last-child .recipe__ingredient:last-child {
+  border-bottom: none;
+}
+
+.recipe__amount {
+  font-weight: var(--font-weight-heavy);
+}
+
+.recipe__item {
+  min-width: 0;
+}
+
+/* "from Keira's Kitchen": handwritten (.hand) */
+.recipe__kicker {
+  margin: 0 0 calc(-1 * var(--space-2));
+  line-height: var(--line-height-tight);
 }
 
 .recipe__steps {

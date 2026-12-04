@@ -243,3 +243,31 @@ Home Screen", runs full-screen, works offline, and updates by simply deploying.
   confirmation) are in Edit (the builder), alongside Add photo.
 - Without a photo, the Recipe screen keeps one small "Add a photo" button in
   the empty photo area, using the same upload as before.
+
+## 2026-12-04: "Homey" restyle, stage 2 (details, wordmark and hero)
+
+- Keira's wordmark (`src/assets/wordmark.svg`) and hero mark
+  (`src/assets/hero.svg`) are made from the drawings in `design/drawings/` by
+  hand, never in the build: canvas clip and transforms removed, viewBox
+  cropped to the drawing, `#BF5F3C` recoloured to the theme terracotta
+  `#B8553A`, embedded metadata dropped, then svgo (run once with npx, not a
+  dependency). In the wordmark, the white fills inside "e", "a" and "s" were
+  turned into real holes, so the background shows through on any colour.
+  "KITCHEN" is outlined in the drawing, so no font is needed.
+- Both are `<img>` files, precached by the service worker so they show
+  offline. The wordmark is about 160px wide in the Inspire header (keeps the
+  h1, alt "Keira's Kitchen"); Shuffle is a round icon button beside the +.
+- The hero (about 120px, decorative) sits above the message in the existing
+  empty states only: no recipes (Inspire and Recipes) and no search matches.
+  There is no "no favourites" state: that section simply hides.
+- Ingredient lists show the amount in a fixed bold column (5.5em, so it
+  scales with the text; her longest amount, "20 cloves", fits on one line at
+  360px, including the cook-mode sheet at double servings). On the Recipe
+  screen they sit on an index card: ruled rows and a pink margin line.
+- Cook mode: the current step is a raised card, done ticks are sage, step
+  chips are butter pills, running timers sit on blush (ink text only), and
+  Start timer is butter with a clock icon.
+- Handwritten lines: "What do you feel like tonight?" on Inspire and "from
+  Keira's Kitchen" above the recipe title (not on the Import preview).
+- Not added, as decided: a "new!" sticker, a wavy photo edge, Finished or
+  Splash screens.

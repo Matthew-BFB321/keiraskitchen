@@ -67,6 +67,7 @@ function RecipeScreen({ id }) {
       {/* A finished recipe shows its photo only; changing or removing it is in Edit. */}
       <RecipeIntro
         recipe={recipe}
+        kicker="from Keira's Kitchen"
         photoControls={
           recipe.photoUrl ? null : <PhotoControls hasPhoto={false} busy={uploading} onPick={handlePick} />
         }

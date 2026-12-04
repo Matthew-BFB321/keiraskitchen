@@ -13,6 +13,7 @@ import AddRecipeButton from '../components/AddRecipeButton.jsx'
 import AddRecipeOptions from '../components/AddRecipeOptions.jsx'
 import TagChips from '../components/TagChips.jsx'
 import BackupControls from '../components/BackupControls.jsx'
+import Hero from '../components/Hero.jsx'
 import './Library.css'
 
 export default function Library() {
@@ -67,6 +68,7 @@ export default function Library() {
 
       {recipes.length === 0 ? (
         <section className="library__empty">
+          <Hero />
           <p className="library__empty-text">No recipes yet. Add your first one.</p>
           <AddRecipeOptions />
         </section>
@@ -95,6 +97,7 @@ export default function Library() {
 
           {results.length === 0 ? (
             <section className="library__empty">
+              <Hero />
               <p className="library__empty-text">
                 No recipes match
                 {query.trim() && <> “{query.trim()}”</>}

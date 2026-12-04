@@ -213,6 +213,7 @@ export default function CookMode() {
                       handleStartTimer(step)
                     }}
                   >
+                    <ClockIcon />
                     Start {formatTotalTime(null, Math.round(step.timerSeconds / 60))}
                   </button>
                 )}
@@ -272,8 +273,9 @@ export default function CookMode() {
                       <span className="cook__tick cook__tick--small" aria-hidden="true">
                         {got && <TickIcon />}
                       </span>
-                      <span>
-                        {[amount, ing.item].filter(Boolean).join(' ')}
+                      <span className="cook__amount">{amount}</span>
+                      <span className="cook__item">
+                        {ing.item}
                         {ing.note && <span className="cook__muted">, {ing.note}</span>}
                       </span>
                     </button>
@@ -285,6 +287,15 @@ export default function CookMode() {
         ))}
       </Sheet>
     </main>
+  )
+}
+
+function ClockIcon() {
+  return (
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+      <circle cx="12" cy="13" r="8" />
+      <path d="M12 9v4l2.5 2M9.5 2.5h5" />
+    </svg>
   )
 }
 

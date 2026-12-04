@@ -7,7 +7,8 @@
  * Contrast (WCAG): ink on linen 13.6, muted on linen 5.2 / on card 5.8 / on
  * butter 4.7, white on accent 4.8, accent on card 4.7, hand (accent dark) on
  * linen 7.0, destructive on card 7.1. Muted text never goes on blush (4.3),
- * and accent text never on linen (4.2): use --color-hand there.
+ * and accent text never on linen (4.2): use --color-hand there. Timer rows
+ * (blush) and Start timer (butter) carry ink text only.
  */
 :root {
   /* Palette */
@@ -24,6 +25,7 @@
   --color-butter: #F4E3B5;
   --color-sage: #DCE5D0;
   --color-danger-text: #A3262A;   /* destructive actions: text only, never a fill */
+  --color-card-margin-line: #EDB9A9; /* index card margin rule (decoration, not text) */
 
   /* Roles (components use these) */
   --color-bg: var(--color-linen);
@@ -46,6 +48,12 @@
   --color-step-current: var(--color-ink);      /* cook mode: border on the current step */
   --color-step-chip: var(--color-butter);      /* cook mode: ingredient amounts under a step */
   --color-on-step-chip: var(--color-ink);
+  --color-tick-done: var(--color-sage);        /* cook mode: finished step / got ingredient */
+  --color-on-tick-done: var(--color-ink);
+  --color-timer: var(--color-blush);           /* cook mode: running timer rows (ink text only) */
+  --color-start-timer: var(--color-butter);    /* cook mode: "Start 5 min" */
+  --color-card-margin: var(--color-card-margin-line);
+  --color-card-rule: var(--color-ruled);       /* lines between index card rows */
 
   /* Tag colours (src/config/tags.js picks one per tag) */
   --color-tag-butter: var(--color-butter);
@@ -112,6 +120,10 @@
   --tick-size-small: 28px;        /* ingredient checklist tick */
   --step-number-size: 28px;       /* Recipe screen step number */
   --panel-max-width: 400px;       /* dialogs and toasts */
+  --wordmark-width: 160px;        /* Inspire header (about 160 × 81) */
+  --hero-width: 120px;            /* empty states */
+  --amount-col-width: 5.5em;      /* bold amount column; em, so it grows with the text ("20 cloves" fits) */
+  --card-margin-inset: 28px;      /* index card: margin rule's distance from the left edge */
 
   /* Bottom tab bar (plus the iPhone safe area) */
   --tab-bar-height: 56px;

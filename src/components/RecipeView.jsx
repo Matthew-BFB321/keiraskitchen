@@ -10,8 +10,9 @@ import '../screens/Recipe.css'
  * screen's flex column (.recipe) with its spacing.
  */
 
-// Photo, title, description, times and tags. photoControls (optional) sits on the photo.
-export function RecipeIntro({ recipe, photoControls = null }) {
+// Photo, title, description, times and tags. photoControls (optional) sits on the photo;
+// kicker (optional) is a small handwritten line above the title.
+export function RecipeIntro({ recipe, photoControls = null, kicker = null }) {
   const times = [
     recipe.prepMin != null && `Prep ${formatTotalTime(recipe.prepMin, null)}`,
     recipe.cookMin != null && `Cook ${formatTotalTime(null, recipe.cookMin)}`,
@@ -27,6 +28,7 @@ export function RecipeIntro({ recipe, photoControls = null }) {
       </div>
 
       <header className="recipe__intro">
+        {kicker && <p className="hand recipe__kicker">{kicker}</p>}
         <h1 className="recipe__title">{recipe.title}</h1>
         {recipe.description && <p className="recipe__muted">{recipe.description}</p>}
         {times.length > 0 && <p className="recipe__meta">{times.join(' · ')}</p>}
@@ -50,22 +52,28 @@ export function RecipeContent({ recipe, servings = recipe.servings }) {
     <>
       <section className="recipe__section">
         <h2 className="recipe__heading">Ingredients</h2>
-        {groupIngredients(recipe.ingredients).map(({ group, items }) => (
-          <div key={group ?? '_ungrouped'}>
-            {group && <h3 className="hand recipe__group">{group}</h3>}
-            <ul className="recipe__ingredients">
-              {items.map((ing) => {
-                const amount = formatAmount(scaleQuantity(ing.quantity, recipe.servings, servings), ing.unit)
-                return (
-                  <li key={ing.id} className="recipe__ingredient">
-                    {[amount, ing.item].filter(Boolean).join(' ')}
-                    {ing.note && <span className="recipe__muted">, {ing.note}</span>}
-                  </li>
-                )
-              })}
-            </ul>
-          </div>
-        ))}
+        {/* An index card: ruled rows, a margin line, amounts in their own bold column */}
+        <div className="card recipe__index-card">
+          {groupIngredients(recipe.ingredients).map(({ group, items }) => (
+            <div key={group ?? '_ungrouped'}>
+              {group && <h3 className="hand recipe__group">{group}</h3>}
+              <ul className="recipe__ingredients">
+                {items.map((ing) => {
+                  const amount = formatAmount(scaleQuantity(ing.quantity, recipe.servings, servings), ing.unit)
+                  return (
+                    <li key={ing.id} className="recipe__ingredient">
+                      <span className="recipe__amount">{amount}</span>
+                      <span className="recipe__item">
+                        {ing.item}
+                        {ing.note && <span className="recipe__muted">, {ing.note}</span>}
+                      </span>
+                    </li>
+                  )
+                })}
+              </ul>
+            </div>
+          ))}
+        </div>
       </section>
 
       <section className="recipe__section">

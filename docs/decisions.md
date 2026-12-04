@@ -271,3 +271,19 @@ Home Screen", runs full-screen, works offline, and updates by simply deploying.
   Keira's Kitchen" above the recipe title (not on the Import preview).
 - Not added, as decided: a "new!" sticker, a wavy photo edge, Finished or
   Splash screens.
+
+## 2026-12-04: App icons and iPhone splash screen
+
+- Icons come from Keira's drawings `design/drawings/icon.svg` (terracotta
+  square, linen "K") and `icon-maskable.svg` (smaller K, inside the maskable
+  safe circle). `public/pwa-192x192.png`, `pwa-512x512.png`,
+  `maskable-512x512.png`, `apple-touch-icon.png` (180, opaque, square: iOS
+  rounds it) and `favicon.svg` are generated, not drawn by hand.
+- Only the iPhone 14 Pro (1179×2556) has a startup image; other iPhones get
+  no custom splash. It shows the hero, the wordmark and "made for Keira, by
+  Matthew" in Caveat on linen. It is linked from `index.html` with that
+  device's media query and is not precached (iOS keeps its own copy).
+- To change any of them: edit the drawing, run `node scripts/make-icons.mjs`
+  (headless Edge renders each PNG at its exact size; no build dependency),
+  and commit the PNGs. Because iPhones cache the home-screen icon when it's
+  added, delete the icon and add it to the home screen again to see a change.

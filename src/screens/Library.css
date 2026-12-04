@@ -119,6 +119,13 @@
     background-color var(--press-duration) ease-out;
 }
 
+/* "made for Keira, by Matt": handwritten (.hand), muted, at the very bottom */
+.library__credit {
+  margin: var(--space-6) 0 0;
+  color: var(--color-text-muted);
+  text-align: center;
+}
+
 .library__logout:active {
   transform: scale(var(--press-scale));
   background: var(--color-surface-pressed);

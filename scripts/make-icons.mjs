@@ -55,7 +55,7 @@ const splashPage = page(
      <img class="hero" src="${dataUrl('image/svg+xml', hero)}" alt="">
      <img class="wordmark" src="${dataUrl('image/svg+xml', wordmark)}" alt="">
    </main>
-   <p class="credit">made for Keira, by Matthew</p>`,
+   <p class="credit">made for Keira, by Matt</p>`,
   `@font-face { font-family: Caveat; font-weight: 700; src: url(${dataUrl('font/woff2', caveat)}) format('woff2'); }
    body { width: ${SPLASH_W}px; height: ${SPLASH_H}px; background: ${LINEN}; position: relative; }
    main { position: absolute; left: 0; right: 0; top: 45%; transform: translateY(-50%);

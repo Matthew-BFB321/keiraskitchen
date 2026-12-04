@@ -281,8 +281,11 @@ Home Screen", runs full-screen, works offline, and updates by simply deploying.
   rounds it) and `favicon.svg` are generated, not drawn by hand.
 - Only the iPhone 14 Pro (1179×2556) has a startup image; other iPhones get
   no custom splash. It shows the hero, the wordmark and "made for Keira, by
-  Matthew" in Caveat on linen. It is linked from `index.html` with that
+  Matt" in Caveat on linen. It is linked from `index.html` with that
   device's media query and is not precached (iOS keeps its own copy).
+- The same "made for Keira, by Matt" line (Caveat, muted #75604F) sits at the
+  very bottom of the Recipes screen, under Backup / Restore / Log out. It is
+  on no other screen.
 - To change any of them: edit the drawing, run `node scripts/make-icons.mjs`
   (headless Edge renders each PNG at its exact size; no build dependency),
   and commit the PNGs. Because iPhones cache the home-screen icon when it's

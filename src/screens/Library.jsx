@@ -121,6 +121,7 @@ export default function Library() {
         <button type="button" className="library__logout" onClick={() => setLogoutOpen(true)}>
           Log out
         </button>
+        <p className="hand library__credit">made for Keira, by Matt</p>
       </footer>
       <Dialog
         open={logoutOpen}

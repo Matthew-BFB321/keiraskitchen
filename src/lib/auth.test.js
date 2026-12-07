@@ -1,7 +1,9 @@
 import { describe, it, expect, vi, afterEach } from 'vitest'
 
 vi.mock('./supabase.js', () => ({ supabase: null }))
-const { friendlyAuthError, signIn, SETUP_MISSING } = await import('./auth.js')
+const { friendlyAuthError, signIn, signOut, SETUP_MISSING } = await import('./auth.js')
+const { rememberServings, getChosenServings } = await import('./servingsMemory.js')
+const { installLocalStorage } = await import('../test/fakeSupabase.js')
 
 afterEach(() => vi.unstubAllGlobals())
 
@@ -27,6 +29,15 @@ describe('friendlyAuthError', () => {
 
   it('returns null when there is no error', () => {
     expect(friendlyAuthError(null)).toBeNull()
+  })
+})
+
+describe('signOut', () => {
+  it("forgets every recipe's remembered servings on this phone", async () => {
+    installLocalStorage()
+    rememberServings('recipe-a', 4, 2)
+    await signOut()
+    expect(getChosenServings('recipe-a')).toBeNull()
   })
 })
 

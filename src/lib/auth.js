@@ -3,6 +3,7 @@ import { supabase } from './supabase.js'
 import { readCache, clearRecipes } from './recipeStore.js'
 import { clearPhotoUrls } from './photoStorage.js'
 import { resetTabSessions } from './tabSessions.js'
+import { clearServingsMemory } from './servingsMemory.js'
 
 /*
  * Login state for the whole app:
@@ -123,5 +124,6 @@ export async function signOut() {
   clearRecipes()
   clearPhotoUrls()
   resetTabSessions()
+  clearServingsMemory()
   set({ status: 'out', user: null })
 }

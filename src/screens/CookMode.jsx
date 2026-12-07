@@ -22,6 +22,7 @@ import {
 import { remainingMs, isFinished, formatCountdown } from '../lib/cookTimers.js'
 import { formatAmount, groupIngredients, scaleQuantity } from '../lib/quantities.js'
 import { formatTotalTime } from '../lib/libraryFilters.js'
+import { getChosenServings } from '../lib/servingsMemory.js'
 import { matchStepIngredients, chipLabel } from '../lib/stepIngredients.js'
 import { unlockAudio } from '../lib/alarm.js'
 import { useNow } from '../lib/useNow.js'
@@ -59,7 +60,8 @@ export default function CookMode() {
     }
   }, [id, start])
 
-  const servings = parseServings(searchParams.get('servings')) ?? progress.servings ?? recipe?.servings ?? 1
+  const servings =
+    parseServings(searchParams.get('servings')) ?? progress.servings ?? getChosenServings(id) ?? recipe?.servings ?? 1
 
   // Which ingredients each step mentions; worked out once per recipe version.
   const stepMatches = useMemo(

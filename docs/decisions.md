@@ -290,3 +290,18 @@ Home Screen", runs full-screen, works offline, and updates by simply deploying.
   (headless Edge renders each PNG at its exact size; no build dependency),
   and commit the PNGs. Because iPhones cache the home-screen icon when it's
   added, delete the icon and add it to the home screen again to see a change.
+
+## 2026-12-07: Chosen servings are remembered per recipe, on this phone
+
+- The last servings Keira chose for a recipe are kept in localStorage
+  (`keiraskitchen.servings.v1`, keyed by recipe id; `src/lib/servingsMemory.js`)
+  and used when the recipe opens again, on the Recipe screen and in cook mode
+  (after `?servings` and the session's cook progress).
+- Only differences are stored: choosing the recipe's own number (Reset, or
+  stepping back to it) forgets the entry. "Original recipe · Reset" shows
+  whenever the number differs, as before.
+- Never written into the recipe, Supabase, backups or the recipe format.
+- Forgotten when the recipe's delete is saved (not if the delete fails), and
+  all of them on log out, like the other per-phone data.
+- If the recipe's own servings are later edited, the remembered number stays
+  as she chose it (it's an absolute count).

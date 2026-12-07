@@ -4,6 +4,7 @@ import { toRow, fromRow } from './recipeRows.js'
 import { showToast } from './toast.js'
 import { parsePhotoRef } from './photoPaths.js'
 import { removePhotoFile } from './photoStorage.js'
+import { forgetServings } from './servingsMemory.js'
 
 /*
  * The ONLY place screens get recipe data from. Backed by Supabase (one row
@@ -215,8 +216,12 @@ export function deleteRecipe(id) {
     () => (recipes = recipes.filter((r) => r.id !== id)),
     () => (recipes = [...recipes.slice(0, index), previous, ...recipes.slice(index)]),
     () => supabase.from('recipes').delete().eq('id', id).select('id'),
-    // The photo file goes too, but only once the recipe is really deleted
-    () => photo && removePhotoFile(photo.path),
+    // The photo file and the remembered servings go too, but only once the
+    // recipe is really deleted
+    () => {
+      forgetServings(id)
+      if (photo) removePhotoFile(photo.path)
+    },
   )
 }
 

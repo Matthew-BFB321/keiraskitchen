@@ -6,19 +6,21 @@ import HeartButton from '../components/HeartButton.jsx'
 import { RecipeIntro, RecipeContent } from '../components/RecipeView.jsx'
 import PhotoControls from '../components/PhotoControls.jsx'
 import { savePhoto } from '../lib/photos.js'
+import { getChosenServings, rememberServings } from '../lib/servingsMemory.js'
 import { videoLink } from '../lib/sourceLink.js'
 import { getLastTab } from '../lib/lastTab.js'
 import './Recipe.css'
 
 export default function Recipe() {
   const { id } = useParams()
-  // key resets the servings scaler when moving between recipes
+  // key starts the servings scaler afresh for each recipe (from what she last chose)
   return <RecipeScreen key={id} id={id} />
 }
 
 function RecipeScreen({ id }) {
   const recipe = useRecipe(id)
-  const [servings, setServings] = useState(recipe?.servings ?? 1)
+  // The servings she last chose for this recipe on this phone, else the recipe's own
+  const [servings, setServings] = useState(() => getChosenServings(id) ?? recipe?.servings ?? 1)
   const cooking = useCookProgress(id)
   const [uploading, setUploading] = useState(false)
 
@@ -36,6 +38,12 @@ function RecipeScreen({ id }) {
 
   // Only a real http(s) link from the source gets a button; the URL itself is never shown.
   const videoUrl = videoLink(recipe.source)
+
+  // Remembered on this phone only; choosing the recipe's own number (Reset) forgets it
+  function chooseServings(n) {
+    setServings(n)
+    rememberServings(recipe.id, n, recipe.servings)
+  }
 
   async function handlePick(file) {
     setUploading(true)
@@ -91,7 +99,7 @@ function RecipeScreen({ id }) {
               className="icon-btn recipe__stepper-button"
               aria-label="Fewer servings"
               disabled={servings <= 1}
-              onClick={() => setServings((s) => Math.max(1, s - 1))}
+              onClick={() => chooseServings(Math.max(1, servings - 1))}
             >
               −
             </button>
@@ -100,7 +108,7 @@ function RecipeScreen({ id }) {
               type="button"
               className="icon-btn recipe__stepper-button"
               aria-label="More servings"
-              onClick={() => setServings((s) => s + 1)}
+              onClick={() => chooseServings(servings + 1)}
             >
               +
             </button>
@@ -109,7 +117,7 @@ function RecipeScreen({ id }) {
         {servings !== recipe.servings && (
           <p className="recipe__original">
             Original recipe: {recipe.servings} ·{' '}
-            <button type="button" className="recipe__reset" onClick={() => setServings(recipe.servings)}>
+            <button type="button" className="recipe__reset" onClick={() => chooseServings(recipe.servings)}>
               Reset
             </button>
           </p>

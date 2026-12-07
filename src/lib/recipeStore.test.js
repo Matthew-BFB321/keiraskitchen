@@ -13,6 +13,7 @@ vi.mock('./toast.js', () => ({ showToast: vi.fn() }))
 
 const { showToast } = await import('./toast.js')
 const store = await import('./recipeStore.js')
+const { rememberServings, getChosenServings } = await import('./servingsMemory.js')
 
 const USER = 'user-1'
 const CACHE_KEY = 'keiraskitchen.recipes.v1'
@@ -199,6 +200,40 @@ describe('writing', () => {
     expect(db.storageCalls).toEqual([]) // not before Supabase confirms
     await flush()
     expect(db.storageCalls).toEqual([{ bucket: 'recipe-photos', op: 'remove', args: [['user-1/malva.webp']] }])
+  })
+
+  it('deleting a recipe forgets its remembered servings, once the delete is saved', async () => {
+    await loadWith([bobotie, malva])
+    rememberServings(malva.id, 9, malva.servings)
+    rememberServings(bobotie.id, 7, bobotie.servings)
+    store.deleteRecipe(malva.id)
+    expect(getChosenServings(malva.id)).toBe(9) // not before Supabase confirms
+    await flush()
+    expect(getChosenServings(malva.id)).toBeNull()
+    expect(getChosenServings(bobotie.id)).toBe(7)
+  })
+
+  it('keeps the remembered servings when the delete fails or is offline', async () => {
+    await loadWith([malva])
+    rememberServings(malva.id, 9, malva.servings)
+    db.respondWith({ data: null, error: new Error('Failed to fetch') })
+    store.deleteRecipe(malva.id)
+    await flush()
+    expect(getChosenServings(malva.id)).toBe(9)
+    vi.stubGlobal('navigator', { onLine: false })
+    store.deleteRecipe(malva.id)
+    await flush()
+    expect(getChosenServings(malva.id)).toBe(9)
+  })
+
+  it('never puts remembered servings into a recipe, Supabase or the offline copy', async () => {
+    await loadWith([bobotie])
+    rememberServings(bobotie.id, 9, bobotie.servings)
+    store.toggleFavourite(bobotie.id)
+    await flush()
+    expect(store.getRecipe(bobotie.id).servings).toBe(bobotie.servings)
+    expect(JSON.stringify(db.calls)).not.toContain('"servings":9')
+    expect(JSON.parse(localStorage.getItem(CACHE_KEY)).recipes[0].servings).toBe(bobotie.servings)
   })
 
   it('keeps the photo file when the delete fails', async () => {
